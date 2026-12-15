@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study: E-Vuze — Robert Tony Mitali Niyonkuru</title>
+  <meta name="description" content="How E-Vuze helps patients in Rwanda find medicine in stock nearby and book hospital appointments — a case study by Robert Niyonkuru.">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="../index.html" class="brand" aria-label="Robert Niyonkuru — home">RM</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../work.html">Work</a></li>
+          <li class="nav-sep" aria-hidden="true">·</li>
+          <li><a href="../about.html">About</a></li>
+          <li class="nav-sep" aria-hidden="true">·</li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn--sm" href="mailto:tonyquano98@gmail.com?subject=R%C3%A9sum%C3%A9%20request%20%E2%80%94%20Robert%20Niyonkuru">
+          Résumé
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v14m0 0-5-5m5 5 5-5"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="container">
+        <p class="eyebrow reveal">Case study</p>
+        <div class="reveal" style="margin-top:14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap">
+          <h1 class="display">E-Vuze</h1>
+          <span class="status status--dev">In active development</span>
+        </div>
+        <p class="lede reveal" style="margin-top:18px; max-width:62ch">Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory in real time.</p>
+        <dl class="case-facts reveal">
+          <div><dt>Role</dt><dd>Full-Stack Engineer</dd></div>
+          <div><dt>Year</dt><dd>2025–2026</dd></div>
+          <div><dt>Region</dt><dd>Kigali, Rwanda</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" style="padding:44px 0 0">
+      <div class="container">
+        <figure class="case-media reveal">
+          <img src="../assets/img/evuze-patient.png" alt="E-Vuze patient dashboard: an active order being packed, a prescription panel, and pharmacies nearby with distance and open hours" width="1440" height="1046">
+          <figcaption>Patient dashboard — active order, prescription, and pharmacies nearby. Screens are design prototypes; every name and order is synthetic.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2>The problem</h2>
+        <p>Patients in Kigali often visit three or four pharmacies on foot or by moto-taxi before finding a specific prescribed medicine in stock. There is no shared public layer showing which neighbourhood dispensary actually has it.</p>
+        <p>Hospital outpatient appointments face a parallel bottleneck: people arrive early without knowing department capacity, so queues form before any clinician has started.</p>
+        <p>Smaller pharmacies still track batch expiries and stock thresholds in ledgers or disconnected spreadsheets, which makes restocking reactive — they find out something ran out when a patient is at the counter.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2>What I built</h2>
+        <ol>
+          <li><strong>Availability search, not a directory.</strong> A patient searches a medicine and gets approved branches ranked by stock, distance and price — not a list of pharmacies they then have to phone. Results carry a delivery quote with fee and ETA, and location is only stored after explicit consent.</li>
+          <li><strong>Slot-based appointment booking.</strong> Doctors publish shifts; the API only accepts a booking that lands on a real 30-minute slot inside the shift, refuses exact duplicates atomically, and tells the patient which windows are free.</li>
+          <li><strong>A pharmacy workspace that matches the counter.</strong> Order queue and workbench on one route, point of sale with a printable receipt from a real sale record, and inventory that flags items below reorder level.</li>
+          <li><strong>The API underneath.</strong> NestJS services with Prisma over PostgreSQL: availability, delivery quotes, doctor availability, appointments, orders, POS sales — each covered by probes and a role-based E2E suite.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2>The stack</h2>
+        <table class="spec">
+          <tbody>
+            <tr><th>Frontend</th><td>Next.js (App Router), TypeScript, Tailwind CSS 4, custom token system</td></tr>
+            <tr><th>Backend</th><td>NestJS, Prisma ORM, PostgreSQL, Redis</td></tr>
+            <tr><th>Maps</th><td>Leaflet with a muted raster basemap; directions handed off to the native navigator</td></tr>
+            <tr><th>Testing</th><td>Playwright role suite, ts-node API probes, build + lint gates</td></tr>
+            <tr><th>Design</th><td>Locked editorial design system — Fraunces + Inter, warm paper palette, 236/64 rail</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Quote what you charge.</strong> The delivery quote drifted from the order's flat fee; aligning them mattered more than the design polish around it.</li>
+          <li><strong>Consent is a transaction, not a checkbox.</strong> Location had been written on every search as a side effect. Making storage an explicit, consent-gated call fixed the product's honesty and simplified the query path.</li>
+          <li><strong>An empty state is a feature.</strong> Turning missing vitals, missing receipts and missing scans into clear messages with an action removed a whole class of "where is my data" confusion.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section" style="border-bottom:1px solid var(--hairline)">
+      <div class="container">
+        <div class="next-project" style="border-top:0; margin-top:0; padding-top:0">
+          <span class="mono">Next project</span>
+          <a class="link-arrow" href="../work.html">SmartFarm — AI agritech assistant
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <span>© 2026 Robert Tony Mitali Niyonkuru</span>
+      <span>Built with care in Kigali</span>
+    </div>
+  </footer>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

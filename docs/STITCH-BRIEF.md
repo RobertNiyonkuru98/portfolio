@@ -15,7 +15,7 @@ DESKTOP 1440, MOBILE 390.
 
 3. SELECTED WORK — section label "SELECTED WORK" with a hairline and a count "03 projects". Three wide cards stacked, each: a screenshot area (16:10, soft border, caption), project name in Fraunces, a one-line outcome in ink, then a row of tech chips and the year, and an arrow link. Projects:
    • E-Vuze — "Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, manage pharmacy stock." Chips: Next.js, TypeScript, NestJS, Prisma, PostgreSQL, Leaflet. 2025–2026.
-   • Verlet Robotics — "Operations tooling for a robotics company: teleoperation station interfaces, a QC-to-delivery pipeline, inventory, and a print-farm dashboard." Chips: Next.js, Express, Flutter, Docker. 2026.
+   • SmartFarm — "An AI agritech assistant: plant disease detection, soil fertility scoring, harvest yield prediction and weather-based farming advice." Chips: Next.js, TypeScript, AI APIs. 2026.
    • MTEAS — "Voice-triggered emergency assistance for hands-free use: clap and keyword wake detection, offline speech recognition, spoken feedback." Chips: Python, FastAPI, PostgreSQL, PyQt6. 2026.
 
 4. ABOUT STRIP — a two-column band: left, a short paragraph about building end-to-end systems and caring about the interface; right, a facts list with hairline dividers: Based in Kigali · BSc Software Engineering, ALU · Focus: web platforms, tooling, applied ML. Below, a single row of tool names (not progress bars): TypeScript, Next.js, React, Node.js, Express, NestJS, Python, PostgreSQL, Prisma, Flutter, Docker, Playwright, Git, Linux.
@@ -55,7 +55,8 @@ Simplify the contact section into a single centred block: serif headline "Let's 
 | "Software Engineer & Front-End Developer" | "Software Engineer" with a focus line |
 | Typed-text animation on every heading | Plain Fraunces headings; the animation is dated and hurts scanability |
 | Skill percentage bars (HTML 95%, CSS 90%…) | Grouped tool list — bars are an impostor signal |
-| Only 2 projects (Front End Summative, E-Vuze "In Development") | E-Vuze, Verlet tooling, MTEAS — with real status and links |
+| Only 2 projects (Front End Summative, E-Vuze "In Development") | E-Vuze, SmartFarm, MTEAS — with real status and links |
+| Verlet Robotics as a project card | **Removed — NDA.** Employer named once in About/Experience with a generic description and no screenshots |
 | Experience: only ALU + freelance | Add Verlet Robotics and the E-Vuze work |
 | `href="www.linkedin.com/..."` (no scheme, dead) | Fixed to `https://…` |
 | © 2025 | © 2026 (fixed) |
@@ -63,3 +64,14 @@ Simplify the contact section into a single centred block: serif headline "Let's 
 ## Note on the current repo
 
 Static HTML/CSS/JS (`index.html`, `styles.css`, `script.js`), deployed from GitHub `Dantwalig/portfolio_tony_robert` → Netlify `tonymitali.netlify.app`. Stitch exports HTML/CSS, so the output can replace these three files directly.
+
+
+## Delivered (15 Dec 2026)
+
+Built into the repo from the Stitch output with the real portrait, honest project statuses, NDA-safe copy, and motion:
+
+- `index.html`, `work.html`, `about.html`, `work/e-vuze.html`
+- `assets/css/site.css` (tokens + layout + reveal/hover motion), `assets/js/site.js` (scroll reveal, filters, copy email, active nav)
+- `assets/img/` portrait and E-Vuze screens; SmartFarm uses a typographic cover because no honest screenshot exists
+
+Deployed from `RobertNiyonkuru98/portfolio` (own repo). `upstream` still points at the original template repo; **never push there**.
