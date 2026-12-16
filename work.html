@@ -38,9 +38,9 @@
   <main id="main">
     <section class="case-head">
       <div class="container">
-        <p class="eyebrow reveal">Selected work</p>
+        <p class="eyebrow reveal"><span class="idx">01</span> Selected work</p>
         <h1 class="display reveal">Work</h1>
-        <p class="lede reveal">Software systems built for healthcare access, mobile tools, and hands-free voice assistance.</p>
+        <p class="lede reveal">Four projects, each with something you can open: a case study, a repository, or a live demo.</p>
       </div>
     </section>
 
@@ -67,10 +67,11 @@
             </div>
             <div class="project__body">
               <div class="project__top">
-                <h3 class="title-md">E-Vuze</h3>
+                <span class="project__num" aria-hidden="true">01</span><h3 class="title-md">E-Vuze</h3>
                 <span class="status status--dev">In active development</span>
               </div>
               <p class="project__desc">Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory in real time.</p>
+              <p class="project__proof"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>One platform for patients, pharmacies and hospitals: API, four web portals and a Playwright role suite.</span></p>
               <div class="project__meta">
                 <div class="chip-row">
                   <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Leaflet</span>
@@ -89,7 +90,7 @@
             <div class="project__media">
               <div class="project__frame">
                 <div class="cover" role="img" aria-label="MediMatch project cover">
-                  <span class="cover__name">MediMatch</span>
+                  <div class="cover__head"><span class="cover__mark"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27s8-6.4 8-13a8 8 0 1 0-16 0c0 6.6 8 13 8 13Z"/><path d="M16 11v6M13 14h6"/></svg></span><span class="cover__name">MediMatch</span></div>
                   <div class="cover__rows">
                     <span><em>insurance filter</em><em>RSSB · Mutuelle · MMI · cash</em></span>
                     <span><em>sign in</em><em>email · phone OTP · Google</em></span>
@@ -101,10 +102,11 @@
             </div>
             <div class="project__body">
               <div class="project__top">
-                <h3 class="title-md">MediMatch Rwanda</h3>
+                <span class="project__num" aria-hidden="true">02</span><h3 class="title-md">MediMatch Rwanda</h3>
                 <span class="status">Open source</span>
               </div>
               <p class="project__desc">A Flutter app that helps people in Rwanda find verified pharmacies, clinics and hospitals that accept their health insurance. Distance, opening hours, stock information and an emergency SOS directory built in.</p>
+              <p class="project__proof"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Email, phone OTP and Google sign-in; eight insurance options; live location; SOS directory.</span></p>
               <div class="project__meta">
                 <div class="chip-row">
                   <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase</span><span class="chip">Firestore</span><span class="chip">BLoC</span>
@@ -123,7 +125,7 @@
             <div class="project__media">
               <div class="project__frame">
                 <div class="cover" role="img" aria-label="PulseTrack project cover">
-                  <span class="cover__name">PulseTrack</span>
+                  <div class="cover__head"><span class="cover__mark"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h5l3-7 5 14 3-7h8"/></svg></span><span class="cover__name">PulseTrack</span></div>
                   <div class="cover__rows">
                     <span><em>SLA engine</em><em>On track → At risk → Overdue</em></span>
                     <span><em>storage</em><em>offline SQLite</em></span>
@@ -135,10 +137,11 @@
             </div>
             <div class="project__body">
               <div class="project__top">
-                <h3 class="title-md">PulseTrack</h3>
+                <span class="project__num" aria-hidden="true">03</span><h3 class="title-md">PulseTrack</h3>
                 <span class="status">Open source</span>
               </div>
               <p class="project__desc">A mobile project tracker that calculates risk from elapsed time and priority, flagging work At Risk before the deadline breaks, with a live tunable SLA rule engine.</p>
+              <p class="project__proof"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Ten screens and a four-state SLA engine, built with a team of six.</span></p>
               <div class="project__meta">
                 <div class="chip-row">
                   <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">SQLite</span><span class="chip">Provider</span>
@@ -156,7 +159,7 @@
             <div class="project__media">
               <div class="project__frame">
                 <div class="cover" role="img" aria-label="MTEAS project cover">
-                  <span class="cover__name">MTEAS</span>
+                  <div class="cover__head"><span class="cover__mark"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="2.4" fill="currentColor" stroke="none"/><path d="M11.2 20.8a6.8 6.8 0 0 1 0-9.6M20.8 11.2a6.8 6.8 0 0 1 0 9.6M7.5 24.5a12 12 0 0 1 0-17M24.5 7.5a12 12 0 0 1 0 17"/></svg></span><span class="cover__name">MTEAS</span></div>
                   <div class="cover__rows">
                     <span><em>trigger</em><em>clap pattern · wake word</em></span>
                     <span><em>on device</em><em>offline speech recognition</em></span>
@@ -168,10 +171,11 @@
             </div>
             <div class="project__body">
               <div class="project__top">
-                <h3 class="title-md">MTEAS</h3>
+                <span class="project__num" aria-hidden="true">04</span><h3 class="title-md">MTEAS</h3>
                 <span class="status status--live">Live demo</span>
               </div>
               <p class="project__desc">Voice-triggered emergency assistance for hands-free use: clap and keyword wake detection, offline speech recognition, and spoken feedback.</p>
+              <p class="project__proof"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Desktop device, FastAPI backend and two web consoles. Live demo online.</span></p>
               <div class="project__meta">
                 <div class="chip-row">
                   <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">PyQt6</span>
