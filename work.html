@@ -47,13 +47,13 @@
     <section class="section" style="padding-top:44px">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">03 projects</p>
+          <p class="eyebrow">04 projects</p>
           <div class="section-head__filters" role="group" aria-label="Filter projects">
             <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" type="button" data-filter="healthcare" aria-pressed="false">Healthcare</button>
-            <button class="filter" type="button" data-filter="agritech" aria-pressed="false">Agritech</button>
+            <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
             <button class="filter" type="button" data-filter="applied-ml" aria-pressed="false">Applied ML</button>
-            <span class="section-head__count" data-count>03 projects</span>
+            <span class="section-head__count" data-count>04 projects</span>
           </div>
         </div>
 
@@ -85,41 +85,74 @@
             </div>
           </article>
 
-          <article class="project reveal" data-cat="agritech">
+                    <article class="project reveal" data-cat="mobile">
             <div class="project__media">
               <div class="project__frame">
-                <div class="cover" role="img" aria-label="SmartFarm — project cover">
-                  <span class="cover__name">SmartFarm</span>
+                <div class="cover" role="img" aria-label="MediMatch — project cover">
+                  <span class="cover__name">MediMatch</span>
                   <div class="cover__rows">
-                    <span><em>disease detection</em><em>camera → diagnosis</em></span>
-                    <span><em>soil fertility</em><em>score + advice</em></span>
-                    <span><em>yield forecast</em><em>season plan</em></span>
+                    <span><em>insurance filter</em><em>RSSB · Mutuelle · MMI · cash</em></span>
+                    <span><em>sign in</em><em>email · phone OTP · Google</em></span>
+                    <span><em>emergency</em><em>SOS directory · 112 · 3512</em></span>
                   </div>
                 </div>
               </div>
-              <p class="project__caption">AI-assisted crop care for smallholder farmers</p>
+              <p class="project__caption">Flutter app — find facilities that accept your insurance</p>
             </div>
             <div class="project__body">
               <div class="project__top">
-                <h3 class="title-md">SmartFarm</h3>
+                <h3 class="title-md">MediMatch Rwanda</h3>
                 <span class="status">Open source</span>
               </div>
-              <p class="project__desc">An AI agritech assistant: plant disease detection, soil fertility scoring, harvest yield prediction and weather-based farming advice, built as a modular Next.js MVP.</p>
+              <p class="project__desc">A Flutter app that helps people in Rwanda find verified pharmacies, clinics and hospitals that accept their health insurance — distance, opening hours, stock information and an emergency SOS directory built in.</p>
               <div class="project__meta">
                 <div class="chip-row">
-                  <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">AI APIs</span>
+                  <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase</span><span class="chip">Firestore</span><span class="chip">BLoC</span>
                 </div>
                 <span class="mono">2026</span>
               </div>
               <div class="project__foot">
-                <a class="link-arrow" href="https://github.com/RobertNiyonkuru98/smart_farmer" target="_blank" rel="noopener noreferrer">View the repository
+                <a class="link-arrow" href="https://github.com/RobertNiyonkuru98/pharma_finder" target="_blank" rel="noopener noreferrer">View the repository
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 </a>
               </div>
             </div>
           </article>
 
-          <article class="project reveal" data-cat="applied-ml">
+          <article class="project reveal" data-cat="mobile">
+            <div class="project__media">
+              <div class="project__frame">
+                <div class="cover" role="img" aria-label="PulseTrack — project cover">
+                  <span class="cover__name">PulseTrack</span>
+                  <div class="cover__rows">
+                    <span><em>SLA engine</em><em>On track → At risk → Overdue</em></span>
+                    <span><em>storage</em><em>offline SQLite</em></span>
+                    <span><em>screens</em><em>10 · team of six</em></span>
+                  </div>
+                </div>
+              </div>
+              <p class="project__caption">SLA-aware task tracker built with a team of six</p>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="title-md">PulseTrack</h3>
+                <span class="status">Open source</span>
+              </div>
+              <p class="project__desc">A mobile project tracker that calculates risk from elapsed time and priority — flagging work At Risk before the deadline breaks, with a live tunable SLA rule engine.</p>
+              <div class="project__meta">
+                <div class="chip-row">
+                  <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">SQLite</span><span class="chip">Provider</span>
+                </div>
+                <span class="mono">2026</span>
+              </div>
+              <div class="project__foot">
+                <a class="link-arrow" href="https://github.com/RobertNiyonkuru98/pulsetrack_14" target="_blank" rel="noopener noreferrer">View the repository
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+<article class="project reveal" data-cat="applied-ml">
             <div class="project__media">
               <div class="project__frame">
                 <img src="assets/img/mteas.png" alt="MTEAS interface showing wake-word detection and spoken emergency feedback" loading="lazy" width="1376" height="768">
@@ -151,8 +184,14 @@
           No projects in this category yet. <button class="link-arrow" type="button" data-reset>Show all work</button>
         </div>
 
+        <div class="next-project reveal" style="margin-top:14px">
+          <a class="link-arrow" href="https://github.com/RobertNiyonkuru98" target="_blank" rel="noopener noreferrer" style="color:var(--action)">More coursework and experiments on GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
         <div class="next-project reveal">
-          <span class="mono">End of selected work · 3 of 3</span>
+          <span class="mono">End of selected work · 4 of 4</span>
           <a class="link-arrow" href="index.html">Back to home
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
           </a>
