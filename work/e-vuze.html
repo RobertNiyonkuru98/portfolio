@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Case Study: E-Vuze — Robert Tony Mitali Niyonkuru</title>
-  <meta name="description" content="How E-Vuze helps patients in Rwanda find medicine in stock nearby and book hospital appointments — a case study by Robert Niyonkuru.">
+  <title>Case Study: E-Vuze · Robert Tony Mitali Niyonkuru</title>
+  <meta name="description" content="How E-Vuze helps patients in Rwanda find medicine in stock nearby and book hospital appointments. A case study by Robert Niyonkuru.">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
-      <a href="../index.html" class="brand" aria-label="Robert Niyonkuru — home">RM</a>
+      <a href="../index.html" class="brand" aria-label="Robert Niyonkuru, home">RM</a>
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="../work.html">Work</a></li>
@@ -56,7 +56,12 @@
       <div class="container">
         <figure class="case-media reveal">
           <img src="../assets/img/evuze-patient.png" alt="E-Vuze patient dashboard: an active order being packed, a prescription panel, and pharmacies nearby with distance and open hours" width="1440" height="1046">
-          <figcaption>Patient dashboard — active order, prescription, and pharmacies nearby. Screens are design prototypes; every name and order is synthetic.</figcaption>
+          <figcaption>Patient dashboard, captured from the current build. Names, orders and prices are seeded demo data.</figcaption>
+        </figure>
+
+        <figure class="case-media reveal" style="margin-top:24px">
+          <img src="../assets/img/evuze-orders.png" alt="E-Vuze order workbench: a queue of orders beside the selected order record and inspector" width="1280" height="880" loading="lazy">
+          <figcaption>Order workbench: queue, record and inspector on one route. Seeded demo data.</figcaption>
         </figure>
       </div>
     </section>
@@ -66,7 +71,7 @@
         <h2>The problem</h2>
         <p>Patients in Kigali often visit three or four pharmacies on foot or by moto-taxi before finding a specific prescribed medicine in stock. There is no shared public layer showing which neighbourhood dispensary actually has it.</p>
         <p>Hospital outpatient appointments face a parallel bottleneck: people arrive early without knowing department capacity, so queues form before any clinician has started.</p>
-        <p>Smaller pharmacies still track batch expiries and stock thresholds in ledgers or disconnected spreadsheets, which makes restocking reactive — they find out something ran out when a patient is at the counter.</p>
+        <p>Smaller pharmacies still track batch expiries and stock thresholds in ledgers or disconnected spreadsheets, which makes restocking reactive: they find out something ran out when a patient is at the counter.</p>
       </div>
     </section>
 
@@ -74,10 +79,10 @@
       <div class="container">
         <h2>What I built</h2>
         <ol>
-          <li><strong>Availability search, not a directory.</strong> A patient searches a medicine and gets approved branches ranked by stock, distance and price — not a list of pharmacies they then have to phone. Results carry a delivery quote with fee and ETA, and location is only stored after explicit consent.</li>
+          <li><strong>Availability search, not a directory.</strong> A patient searches a medicine and gets approved branches ranked by stock, distance and price, not a list of pharmacies they then have to phone. Results carry a delivery quote with fee and ETA, and location is only stored after explicit consent.</li>
           <li><strong>Slot-based appointment booking.</strong> Doctors publish shifts; the API only accepts a booking that lands on a real 30-minute slot inside the shift, refuses exact duplicates atomically, and tells the patient which windows are free.</li>
           <li><strong>A pharmacy workspace that matches the counter.</strong> Order queue and workbench on one route, point of sale with a printable receipt from a real sale record, and inventory that flags items below reorder level.</li>
-          <li><strong>The API underneath.</strong> NestJS services with Prisma over PostgreSQL: availability, delivery quotes, doctor availability, appointments, orders, POS sales — each covered by probes and a role-based E2E suite.</li>
+          <li><strong>The API underneath.</strong> NestJS services with Prisma over PostgreSQL: availability, delivery quotes, doctor availability, appointments, orders and POS sales, each covered by probes and a role-based E2E suite.</li>
         </ol>
       </div>
     </section>
@@ -91,7 +96,7 @@
             <tr><th>Backend</th><td>NestJS, Prisma ORM, PostgreSQL, Redis</td></tr>
             <tr><th>Maps</th><td>Leaflet with a muted raster basemap; directions handed off to the native navigator</td></tr>
             <tr><th>Testing</th><td>Playwright role suite, ts-node API probes, build + lint gates</td></tr>
-            <tr><th>Design</th><td>Locked editorial design system — Fraunces + Inter, warm paper palette, 236/64 rail</td></tr>
+            <tr><th>Design</th><td>Locked editorial design system: Fraunces + Inter, warm paper palette, 236/64 rail</td></tr>
           </tbody>
         </table>
       </div>
