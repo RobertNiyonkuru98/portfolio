@@ -312,6 +312,7 @@ button { font: inherit; }
 .project__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .project__desc { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink); max-width: 52ch; }
 .project__meta { margin-top: auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.project__meta > .mono { white-space: nowrap; flex: none; }
 .project__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); }
 
 .link-arrow {
