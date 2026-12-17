@@ -5,6 +5,22 @@
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---- Toast ---- */
+  function showToast(message) {
+    var el = document.querySelector(".toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add("is-on");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("is-on"); }, 1800);
+  }
+
   /* ---- Scroll reveal (staggered within a group) ---- */
   var revealables = document.querySelectorAll(".reveal");
   if (revealables.length) {
@@ -44,6 +60,9 @@
       if (match) {
         shown += 1;
         card.classList.add("is-in");
+        card.classList.remove("is-pop");
+        void card.offsetWidth;
+        card.classList.add("is-pop");
       }
     });
     filters.forEach(function (f) {
@@ -52,6 +71,8 @@
     if (empty) empty.classList.toggle("is-visible", shown === 0);
     if (count) count.textContent = (shown < 10 ? "0" : "") + shown + (shown === 1 ? " project" : " projects");
   }
+
+  function applyFilterInit(first) { if (first) applyFilter("all"); }
 
   if (filters.length && cards.length) {
     filters.forEach(function (f) {
@@ -70,6 +91,7 @@
       var done = function () {
         label.textContent = "Copied";
         btn.classList.add("is-copied");
+        showToast("Email copied to clipboard");
         setTimeout(function () { label.textContent = original; btn.classList.remove("is-copied"); }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -98,6 +120,20 @@
       if (el) sectionObserver.observe(el);
     });
   }
+
+  /* ---- Scroll progress bar ---- */
+  var bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var onBar = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + ratio + ")";
+  };
+  window.addEventListener("scroll", onBar, { passive: true });
+  window.addEventListener("resize", onBar);
+  onBar();
 
   /* ---- Header hairline softens on scroll ---- */
   var header = document.querySelector(".site-header");

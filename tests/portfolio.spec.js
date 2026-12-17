@@ -1,0 +1,116 @@
+const { test, expect } = require('@playwright/test');
+
+const PAGES = ['/', '/work.html', '/about.html', '/work/e-vuze.html', '/swiss.html'];
+const WIDTHS = [1440, 1024, 768, 390];
+
+test.describe('pages', () => {
+  for (const path of PAGES) {
+    test(`${path} responds, has one h1, no console errors`, async ({ page }) => {
+      const errors = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(String(e)));
+      const res = await page.goto(path, { waitUntil: 'networkidle' });
+      expect(res.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveCount(1);
+      expect(errors).toEqual([]);
+    });
+
+    for (const w of WIDTHS) {
+      test(`${path} has no horizontal overflow at ${w}px`, async ({ page }) => {
+        await page.setViewportSize({ width: w, height: 900 });
+        await page.goto(path, { waitUntil: 'networkidle' });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(overflow).toBeLessThanOrEqual(0);
+      });
+    }
+  }
+});
+
+test('every image loads and has alt text', async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const bad = await page.evaluate(() => [...document.querySelectorAll('img')]
+      .filter((i) => !i.complete || i.naturalWidth === 0 || !i.getAttribute('alt'))
+      .map((i) => i.getAttribute('src')));
+    expect(bad, path).toEqual([]);
+  }
+});
+
+test('internal links resolve', async ({ page }) => {
+  const seen = new Set();
+  for (const path of PAGES) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const links = await page.evaluate(() => [...document.querySelectorAll('a[href]')]
+      .map((a) => a.getAttribute('href'))
+      .filter((h) => h && !/^(https?:|mailto:|tel:|#)/.test(h)));
+    links.forEach((l) => seen.add(l.split('#')[0]));
+  }
+  for (const href of seen) {
+    if (!href) continue;
+    const url = href.startsWith('/') ? href : '/' + href;
+    const res = await page.request.get(url);
+    expect(res.status(), href).toBe(200);
+  }
+});
+
+test('résumé button opens the PDF', async ({ page }) => {
+  await page.goto('/');
+  const btn = page.locator('.nav-cta a');
+  await expect(btn).toHaveAttribute('href', /Robert-Niyonkuru-Resume\.pdf$/);
+  const pdf = await page.request.get('/assets/Robert-Niyonkuru-Resume.pdf');
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()['content-type']).toContain('application/pdf');
+});
+
+test('work filters filter cards and update the count', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('.project');
+  await expect(cards).toHaveCount(4);
+  await page.getByRole('button', { name: 'Mobile' }).click();
+  await expect(page.locator('.project:visible')).toHaveCount(2);
+  await expect(page.locator('[data-count]')).toHaveText('02 projects');
+  await page.getByRole('button', { name: 'Applied ML' }).click();
+  await expect(page.locator('.project:visible')).toHaveCount(1);
+  await page.getByRole('button', { name: 'All' }).click();
+  await expect(page.locator('.project:visible')).toHaveCount(4);
+});
+
+test('copy email shows the Copied state and a toast', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const btn = page.locator('[data-copy]').first();
+  await btn.click();
+  await expect(page.locator('.toast')).toHaveClass(/is-on/);
+  await expect(page.locator('.toast')).toHaveText('Email copied to clipboard');
+  await expect(btn).toContainText('Copied');
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  expect(clip).toBe('tonyquano98@gmail.com');
+});
+
+test('about portrait is a portrait crop and visible', async ({ page }) => {
+  await page.goto('/about.html', { waitUntil: 'networkidle' });
+  const box = await page.locator('.portrait--about img').boundingBox();
+  expect(box).not.toBeNull();
+  const ratio = box.width / box.height;
+  expect(ratio).toBeGreaterThan(0.72);
+  expect(ratio).toBeLessThan(0.88);
+  const w = await page.locator('.portrait--about img').evaluate((i) => i.naturalWidth);
+  expect(w).toBeGreaterThan(0);
+});
+
+test('mobile keeps navigation reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.nav-links a', { hasText: 'Work' })).toBeVisible();
+  await page.locator('.nav-links a', { hasText: 'About' }).click();
+  expect(page.url()).toContain('#about');
+  await expect(page.locator('#about')).toBeInViewport();
+});
+
+test('keyboard focus is visible on the hero', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.keyboard.press('Tab'); // skip link
+  await page.keyboard.press('Tab'); // brand
+  const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+  expect(outline).not.toBe('none');
+});
