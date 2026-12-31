@@ -127,8 +127,8 @@ button { font: inherit; color: inherit; }
 .project { display: flex; flex-direction: column; gap: 22px; padding: 18px; transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
 .project:hover { border-color: var(--outline); transform: translateY(-4px); box-shadow: 0 34px 60px -40px #000; }
 .project[hidden] { display: none !important; }
-.project:first-child, .project:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
-.project:last-child .project__media { order: 2; }
+.project.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.project.is-wide:last-child .project__media { order: 2; }
 .project__media { display: flex; flex-direction: column; justify-content: center; }
 .project__frame { aspect-ratio: 16 / 11; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--hairline); background: var(--subtle); }
 .project__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s var(--ease); }
@@ -181,8 +181,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Contact ---------- */
 .contact { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: 136px 0 112px; border-top: 1px solid var(--hairline); background: radial-gradient(70% 90% at 50% 110%, rgba(94, 230, 176, .18), transparent 70%); }
 .contact__fx { position: absolute; inset: 0; z-index: -1; }
-.contact > .container { position: relative; pointer-events: none; }
-.contact > .container a, .contact > .container button { pointer-events: auto; }
+.contact > .container { position: relative; }
 .contact .display { font-size: clamp(42px, 7vw, 96px); }
 .contact__mail { display: inline-block; margin-top: 28px; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -.02em; color: var(--action); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .3s var(--ease); }
 .contact__mail:hover { background-size: 0% 1px; }
@@ -268,8 +267,8 @@ section[id], main { scroll-margin-top: 88px; }
   .portrait--about { margin-left: 0; }
   .hero__strip { grid-template-columns: repeat(2, 1fr); }
   .work, .cap-grid { grid-template-columns: 1fr; }
-  .project:first-child, .project:last-child { display: flex; gap: 22px; }
-  .project:last-child .project__media { order: 0; }
+  .project.is-wide { display: flex; gap: 22px; }
+  .project.is-wide:last-child .project__media { order: 0; }
   .section { padding: 72px 0; }
 }
 
@@ -309,7 +308,11 @@ section[id], main { scroll-margin-top: 88px; }
   .spec th { border-bottom: 0; padding-bottom: 0; }
   section[id], main { scroll-margin-top: 128px; }
 }
-@media (max-width: 380px) { .hero__actions .btn { width: 100%; } }
+@media (max-width: 380px) {
+  .hero__actions .btn { width: 100%; }
+  .hero__strip img { display: none; }
+  .hero__strip a { justify-content: center; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -324,3 +327,15 @@ section[id], main { scroll-margin-top: 88px; }
 .repo-tools [data-slot="button"][aria-pressed="true"] { background: var(--action); border-color: var(--action); color: var(--on-action); }
 .about-head figure { justify-self: end; width: min(100%, 380px); }
 @media (max-width: 960px) { .about-head figure { justify-self: start; } }
+
+/* Tool band: moving loop, pause button, and a plain list when reduced motion is requested. */
+.toolband { position: relative; padding-bottom: 8px; }
+.toolband__list { display: none; list-style: none; margin: 0; padding: 0 var(--page); flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
+.motion-toggle { display: block; margin: 4px auto 0; min-height: 44px; padding: 0 14px; background: none; border: 0; font-family: var(--mono); font-size: 11.5px; color: var(--muted); cursor: pointer; }
+.motion-toggle:hover { color: var(--ink); }
+.motion-off .pill__dot { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .toolband__loop, .motion-toggle { display: none; }
+  .toolband__list { display: flex; }
+  .toolband { padding-bottom: 22px; }
+}

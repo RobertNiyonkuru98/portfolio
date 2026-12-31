@@ -194,3 +194,26 @@ test('card spotlight stays off when reduced motion is requested', async ({ page 
   await page.reload();
   await expect(page.locator('.project.has-spotlight')).toHaveCount(0);
 });
+
+test('motion can be paused, and reduced motion lists every tool', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  await expect(page.locator('html')).toHaveClass(/motion-off/);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Play motion' })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.toolband__list li')).toHaveCount(14);
+  await expect(page.locator('.toolband__list li').last()).toBeVisible();
+  await expect(page.locator('.toolband__loop')).toBeHidden();
+});
+
+test('filtered panels leave no gap on desktop', async ({ page }) => {
+  await page.goto('/');
+  // Two results: both full width. Three: one wide, then a pair.
+  await page.getByRole('button', { name: 'Healthcare' }).click();
+  await expect(page.locator('.project.is-wide:visible')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Mobile' }).click();
+  await expect(page.locator('.project.is-wide:visible')).toHaveCount(1);
+  await page.getByRole('button', { name: 'All' }).click();
+  await expect(page.locator('.project.is-wide:visible')).toHaveCount(2);
+});

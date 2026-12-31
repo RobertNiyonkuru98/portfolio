@@ -4,9 +4,9 @@ import EVuze from '../components/projects/EVuze.astro';
 import MediMatch from '../components/projects/MediMatch.astro';
 import PulseTrack from '../components/projects/PulseTrack.astro';
 import Mteas from '../components/projects/Mteas.astro';
-import LightRays from '../components/LightRays';
+import HeroRays from '../components/HeroRays';
 import DotGrid from '../components/DotGrid';
-import ShinyText from '../components/ShinyText';
+import Availability from '../components/Availability';
 import ToolLoop from '../components/ToolLoop';
 
 // Canvas effects load only on larger screens, and never when reduced motion is requested.
@@ -17,7 +17,7 @@ const tools = ['TypeScript', 'Next.js', 'React', 'Node.js', 'Express', 'NestJS',
     <!-- Hero -->
     <section class="hero" id="top">
       <div class="hero__fx" aria-hidden="true">
-        <LightRays client:media={fx} raysOrigin="top-center" raysColor="#5EE6B0" raysSpeed={0.8} lightSpread={0.9} rayLength={1.6} followMouse mouseInfluence={0.08} />
+        <HeroRays client:media={fx} />
       </div>
       <div class="container">
       <div class="hero__panel">
@@ -26,7 +26,7 @@ const tools = ['TypeScript', 'Next.js', 'React', 'Node.js', 'Express', 'NestJS',
           <h1 class="display load" style="--d:140ms">I build software that puts <em>care</em> within reach.</h1>
           <p class="lede load" style="--d:220ms">I'm Robert Niyonkuru. I lead product on E-Vuze, a healthcare access platform, and build web, mobile and emergency-alert software.</p>
           <div class="hero__pill load" style="--d:300ms">
-            <span class="pill"><span class="pill__dot" aria-hidden="true"></span><ShinyText client:media={fx} text="Available now · internships and junior roles" color="#CFE3DB" shineColor="#FFFFFF" speed={3} delay={2} /></span>
+            <span class="pill"><span class="pill__dot" aria-hidden="true"></span><Availability client:media={fx} text="Available now · internships and junior roles" /></span>
           </div>
           <div class="hero__actions load" style="--d:370ms">
             <a class="btn btn--primary" href="#work">
@@ -63,7 +63,13 @@ const tools = ['TypeScript', 'Next.js', 'React', 'Node.js', 'Express', 'NestJS',
     </section>
 
     <div class="toolband">
-      <ToolLoop client:visible tools={tools} />
+      <div class="toolband__loop">
+        <ToolLoop client:visible tools={tools} />
+      </div>
+      <ul class="toolband__list" aria-label="Tools I work with">
+        {tools.map((name) => <li class="tool">{name}</li>)}
+      </ul>
+      <button class="motion-toggle" type="button" data-motion-toggle>Pause motion</button>
     </div>
 
     <!-- Selected work -->

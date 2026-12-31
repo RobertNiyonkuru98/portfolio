@@ -65,14 +65,17 @@
         card.classList.add("is-pop");
       }
     });
+    /* Wide panels: the first card, plus the last one when the rest would leave a gap. */
+    var visible = cards.filter(function (card) { return !card.hidden; });
+    visible.forEach(function (card, i) {
+      card.classList.toggle("is-wide", i === 0 || (i === visible.length - 1 && i % 2 === 1));
+    });
     filters.forEach(function (f) {
       f.setAttribute("aria-pressed", String(f.getAttribute("data-filter") === key));
     });
     if (empty) empty.classList.toggle("is-visible", shown === 0);
     if (count) count.textContent = (shown < 10 ? "0" : "") + shown + (shown === 1 ? " project" : " projects");
   }
-
-  function applyFilterInit(first) { if (first) applyFilter("all"); }
 
   if (filters.length && cards.length) {
     filters.forEach(function (f) {
@@ -135,15 +138,6 @@
   window.addEventListener("resize", onBar);
   onBar();
 
-  /* ---- Header hairline softens on scroll ---- */
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () {
-      header.style.boxShadow = window.scrollY > 8 ? "0 8px 24px -20px rgba(27,33,28,.35)" : "none";
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
 })();
 
 /* ---- Work page tabs. Without JS both lists stay visible. ---- */
@@ -189,5 +183,24 @@
       card.style.setProperty("--x", e.clientX - box.left + "px");
       card.style.setProperty("--y", e.clientY - box.top + "px");
     });
+  });
+})();
+
+/* ---- One button stops everything that moves on its own. Remembered. ---- */
+(function () {
+  var btn = document.querySelector("[data-motion-toggle]");
+  if (!btn) return;
+  function set(off) {
+    document.documentElement.classList.toggle("motion-off", off);
+    btn.textContent = off ? "Play motion" : "Pause motion";
+    window.dispatchEvent(new Event("motionchange"));
+  }
+  var saved = false;
+  try { saved = localStorage.getItem("motion") === "off"; } catch (e) {}
+  if (saved) set(true);
+  btn.addEventListener("click", function () {
+    var off = !document.documentElement.classList.contains("motion-off");
+    set(off);
+    try { localStorage.setItem("motion", off ? "off" : "on"); } catch (e) {}
   });
 })();
