@@ -1,34 +1,25 @@
 # Robert Niyonkuru — portfolio
 
-Warm editorial portfolio: static HTML, CSS and a little JS. No build step.
+Warm editorial portfolio built with Astro. Static output, no server.
 
 ```
-index.html          hero, selected work, what I do, about strip, contact
-work.html           all projects with filter chips
-about.html          bio, experience timeline, now
-work/e-vuze.html    E-Vuze case study
-assets/css/site.css tokens + layout + motion
-assets/js/site.js   reveal on scroll, filters, copy-email, active nav
-assets/img/         portrait and project media
-docs/               design brief and notes
+src/pages/        home, work, about, E-Vuze case study
+src/layouts/      shared head, header and footer
+src/components/   project cards and the GitHub list
+src/data/         committed GitHub snapshot
+public/           portrait, screenshots, résumé
 ```
 
 ## Run locally
 
 ```bash
-python -m http.server 8089 --bind 127.0.0.1
-# open http://127.0.0.1:8089/
+npm ci
+npm run dev       # http://localhost:4321
+npm test          # builds, then runs Playwright
+npm run github    # refresh the GitHub snapshot, then commit it
+npm run resume    # rebuild the résumé PDF from resume/resume.html
 ```
 
 ## Deploy
 
-Static, so Vercel needs no build command.
-
-```bash
-npx vercel login        # once
-npx vercel --prod       # deploy from the repo root
-```
-
-Or import the repo at <https://vercel.com/new> — Framework preset: **Other**, build command empty, output directory `.`.
-
-`vercel.json` only sets cache headers for `/assets/*` and basic security headers.
+Vercel detects Astro (`vercel.json`): build `astro build`, output `dist`.

@@ -1,0 +1,76 @@
+---
+import ProjectPage from '../../layouts/ProjectPage.astro';
+import Flow from '../../components/Flow.astro';
+---
+<ProjectPage
+  slug="e-vuze"
+  title="Case Study: E-Vuze · Robert Tony Mitali Niyonkuru"
+  description="How E-Vuze helps patients in Rwanda find medicine in stock nearby and book hospital appointments. A case study by Robert Niyonkuru."
+  lede="Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory."
+  status="In active development"
+  statusClass="status--dev"
+  facts={[
+    { label: 'Role', value: 'Chief Product Officer & Backend Developer' },
+    { label: 'Year', value: '2025–2026' },
+    { label: 'Region', value: 'Kigali, Rwanda' },
+  ]}
+  media={[
+    { src: '/assets/img/evuze-patient.png', width: 1280, height: 880, alt: 'E-Vuze patient dashboard: two pending orders, the next collection, and a map of nearby pharmacies', caption: 'Patient dashboard, captured during December 2026. Names, orders and prices are seeded demo data.' },
+    { src: '/assets/img/evuze-orders.png', width: 1280, height: 880, alt: 'E-Vuze order workbench: a queue of orders beside the selected order record and inspector', caption: 'Order workbench: queue, record and inspector on one route. Seeded demo data.' },
+  ]}
+  toc={[
+    { id: 'how', title: 'How it works' },
+    { id: 'problem', title: 'The problem' },
+    { id: 'built', title: 'What I built' },
+    { id: 'timeline', title: 'How it went' },
+    { id: 'decisions', title: 'Decisions that shaped it' },
+    { id: 'learned', title: 'What I learned' },
+  ]}
+>
+  <section class="case-card reveal" id="how">
+    <h2>How it works</h2>
+    <Flow label="E-Vuze: the app and web portals call one API, which stores data in PostgreSQL and uses Redis" cols={[[{ title: 'Patient app', sub: 'Flutter · English, French, Kinyarwanda' }, { title: 'Web portals', sub: 'Next.js · patient, pharmacy, cashier' }], [{ title: 'API', sub: 'NestJS · device sessions, roles, audit logs, rate limits' }], [{ title: 'PostgreSQL', sub: 'through Prisma' }, { title: 'Redis', sub: '' }]]} />
+    <ul class="chip-row chip-row--list"><li class="chip">Next.js</li><li class="chip">Flutter</li><li class="chip">NestJS</li><li class="chip">Prisma</li><li class="chip">PostgreSQL</li><li class="chip">Redis</li><li class="chip">Leaflet</li></ul>
+  </section>
+  <section class="case-card reveal" id="problem">
+    <h2>The problem</h2>
+    <p>Patients cannot see which pharmacy has their medicine, hospital queues form before a clinician starts, and small pharmacies learn something ran out when a patient is at the counter.</p>
+  </section>
+  <section class="case-card reveal" id="built">
+    <h2>What I built</h2>
+    <p>A team project, and others wrote much of the earlier code. I have led product since August 2025; the engineering below is mine, mostly from December 2026, with AI assistance I directed.</p>
+    <ul class="points">
+      <li><strong>API</strong><span>Sessions per device, tenant scoping, contract checks in CI, safe retries on orders and bookings.</span></li>
+      <li><strong>Patient app</strong><span>Reminders, push notifications and an offline order queue. In beta, not in a store.</span></li>
+      <li><strong>Web portals</strong><span>Role-by-role redesign, sign-up, order workbench and cashier screen.</span></li>
+      <li><strong>Operations</strong><span>Staging with error tracking and logs; a backup restore drill that passed.</span></li>
+    </ul>
+  </section>
+  <section class="case-card reveal" id="timeline">
+    <h2>How it went</h2>
+    <ol class="steps">
+      <li><span>Aug–Dec 2025</span>Idea and prototype plan</li>
+      <li><span>Dec 2025</span>Back end starts</li>
+      <li><span>Jan 2026</span>Web app starts</li>
+      <li><span>Aug 2026</span>Mobile app starts</li>
+      <li><span>Dec 2026</span>Redesign, beta builds, staging</li>
+    </ol>
+  </section>
+  <section class="case-card reveal" id="decisions">
+    <h2>Decisions that shaped it</h2>
+    <ul class="points">
+      <li><strong>Cash first</strong><span>Online payment sits behind a switch, off by default.</span></li>
+      <li><strong>One session per device</strong><span>Tokens rotate and a replay is detected.</span></li>
+      <li><strong>No stored location</strong><span>Used to rank results, then dropped.</span></li>
+    </ul>
+    <p>It runs on staging and has not been released to the public.</p>
+  </section>
+  <section class="case-card reveal" id="learned">
+    <h2>What I learned</h2>
+    <ul class="points">
+      <li><strong>Quote what you charge</strong><span>The delivery quote drifted from the order fee.</span></li>
+      <li><strong>Store less</strong><span>Location you never keep needs no protecting.</span></li>
+      <li><strong>Design empty states</strong><span>A clear message with an action ends the confusion.</span></li>
+    </ul>
+  </section>
+</ProjectPage>

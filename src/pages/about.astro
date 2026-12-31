@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="About · Robert Tony Mitali Niyonkuru" description="Robert Niyonkuru is a software engineering student at African Leadership University in Kigali, building reliable web platforms, internal tools and applied ML systems." page="about">
+    <section class="page-hero">
+      <div class="container about-head">
+        <div>
+          <p class="eyebrow">About</p>
+          <h1 class="display page-hero__title">Hi, I'm <em>Robert.</em></h1>
+          <p class="lede">I'm a software engineering student at African Leadership University in Kigali, building reliable web platforms, mobile apps and applied machine-learning systems.</p>
+          <div class="page-hero__row">
+            <a class="btn btn--primary" href="/assets/Robert-Niyonkuru-Resume.pdf" target="_blank" rel="noopener noreferrer">Open my résumé</a>
+            <a class="btn" href="/#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <div class="portrait portrait--about">
+            <img src="/assets/img/profile.jpg" alt="Robert Tony Mitali Niyonkuru" width="854" height="1237" fetchpriority="high">
+          </div>
+          <figcaption class="hero__caption">Kigali, Rwanda · UTC+2</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom:0">
+      <div class="container bento">
+        <div class="tile tile--wide reveal">
+          <h2 class="eyebrow">How I got here</h2>
+          <p>I started with HTML, CSS and JavaScript and kept going down the stack: APIs, data models, deployment, then whole platforms.</p>
+        </div>
+        <div class="tile reveal">
+          <h2 class="eyebrow">Now</h2>
+          <p>Finishing the E-Vuze web rollout, testing its patient app betas, and going deeper on speech recognition.</p>
+        </div>
+        <div class="tile reveal">
+          <h2 class="eyebrow">What I care about</h2>
+          <p class="tile__big">Software that stays <em>calm</em> under pressure.</p>
+          <p>Clear data models, predictable APIs and room to breathe on screen.</p>
+        </div>
+        <div class="tile reveal">
+          <h2 class="eyebrow">Off the keyboard</h2>
+          <p class="tile__big">Music director</p>
+          <p>African Leadership University Choir, since January 2025: leading rehearsals and helping members learn new arrangements.</p>
+        </div>
+        <div class="tile reveal">
+          <h2 class="eyebrow">Languages I speak</h2>
+          <dl class="facts facts--plain">
+            <div><dt>Kinyarwanda</dt><dd>Native</dd></div>
+            <div><dt>English</dt><dd>Professional</dd></div>
+            <div><dt>French</dt><dd>Limited working</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">Experience</p>
+        <h2 class="headline reveal" style="margin-top:10px">Where I've worked</h2>
+
+        <div class="timeline timeline--line">
+          <div class="tl-item reveal">
+            <span class="tl-item__year">Aug 2025–now</span>
+            <div>
+              <h3>Ubwenge Lab</h3>
+              <p class="role">Chief Product Officer &amp; Backend Developer</p>
+              <p class="desc">Lead product planning, sprint prioritisation and feature decisions for E-Vuze, and build the backend services and data layer behind it with NestJS, Prisma and PostgreSQL.</p>
+              <p class="desc"><a class="link-arrow" href="/work/e-vuze.html">Read the E-Vuze case study →</a></p>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <span class="tl-item__year">Jun–Dec 2026</span>
+            <div>
+              <h3>Verlet Robotics</h3>
+              <p class="role">Software Engineer &amp; IT</p>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <span class="tl-item__year">May 2026</span>
+            <div>
+              <h3>CodeAlpha</h3>
+              <p class="role">Backend Development Intern (virtual)</p>
+              <p class="desc">Built Node.js backend projects, including event registration and restaurant management services; completed the programme with a letter of recommendation.</p>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <span class="tl-item__year">2025–2028</span>
+            <div>
+              <h3>African Leadership University</h3>
+              <p class="role">BSc Software Engineering</p>
+              <p class="desc">Studying systems architecture, distributed backends, human-computer interaction, and applied machine learning in Kigali. Graduating in July 2028.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--wash">
+      <div class="container">
+        <p class="eyebrow reveal">Toolbox</p>
+        <h2 class="headline reveal" style="margin-top:10px">What I <em>work with</em></h2>
+        <div class="kit">
+          {[
+            { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Dart', 'SQL', 'Bash', 'C'] },
+            { title: 'Backend and data', items: ['NestJS', 'Prisma', 'Express', 'FastAPI', 'PostgreSQL', 'SQLite', 'WebSocket', 'JWT'] },
+            { title: 'Web and mobile', items: ['Next.js', 'React', 'Flutter'] },
+            { title: 'Systems and delivery', items: ['Linux', 'Docker', 'Git', 'CI/CD', 'Systemd', 'SSH', 'Raspberry Pi'] },
+          ].map((g) => (
+            <div class="tile reveal">
+              <h3>{g.title}</h3>
+              <ul class="chip-row">{g.items.map((item) => <li class="chip">{item}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+</Layout>

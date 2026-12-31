@@ -1,0 +1,24 @@
+---
+import data from '../data/github.json';
+import notes from '../data/repo-notes.json';
+import RepoExplorer from './RepoExplorer';
+
+const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// A description set on GitHub wins over the one written here.
+const repos = data.repos
+  .filter((r) => !notes.hide.includes(r.name))
+  .map(({ pushed, ...r }) => ({
+    ...r,
+    description: r.description || (notes.descriptions as Record<string, string>)[r.name] || '',
+    updated: month.format(new Date(pushed)),
+  }));
+const groups = [
+  { title: 'Pinned on GitHub', repos: data.pinned.flatMap((name) => repos.filter((r) => r.name === name)) },
+  { title: 'More repositories', repos: repos.filter((r) => !data.pinned.includes(r.name)) },
+];
+---
+<div id="panel-github" data-panel>
+  <p class="body">{repos.length} public repositories: coursework, experiments and side projects. Forks and empty or duplicate repositories are left out. Snapshot taken {data.fetched}.</p>
+  <RepoExplorer client:idle groups={groups} />
+</div>

@@ -1,0 +1,52 @@
+---
+import ProjectPage from '../../layouts/ProjectPage.astro';
+import Flow from '../../components/Flow.astro';
+---
+<ProjectPage
+  slug="pulsetrack"
+  title={'Case Study: PulseTrack · Robert Tony Mitali Niyonkuru'}
+  description={'A Flutter task tracker that flags work At Risk before the deadline passes. A case study by Robert Niyonkuru.'}
+  lede={'A mobile task tracker that marks each task On Track, At Risk, Overdue or Completed from its deadline, priority and state.'}
+  status={'Coursework prototype'}
+  statusClass=""
+  facts={[
+    { label: 'Role', value: 'Rules engine, data layer and dashboards' },
+    { label: 'Team', value: 'Team of three' },
+    { label: 'Year', value: '2026' },
+  ]}
+  actions={[
+    { label: 'View the repository', href: 'https://github.com/RobertNiyonkuru98/pulsetrack_14' },
+  ]}
+  media={[
+    { src: '/assets/img/pulsetrack-design.jpg', width: 1200, height: 872, alt: 'PulseTrack Figma designs: dashboard, task list and task details', caption: 'Figma designs for the dashboard, task list and task details.' },
+  ]}
+  toc={[
+    { id: 'how', title: 'How it works' },
+    { id: 'built', title: 'My part' },
+    { id: 'limits', title: 'Where it stands' },
+  ]}
+>
+  <section class="case-card reveal" id="how">
+    <h2>How it works</h2>
+    <Flow label="PulseTrack: deadline, priority and state go into the SLA rules, which give each task one of four statuses" cols={[[{ title: 'Deadline', sub: '' }, { title: 'Priority', sub: '' }, { title: 'State', sub: '' }], [{ title: 'SLA rules', sub: 'one pure function, first match wins' }], [{ title: 'On Track', sub: '' }, { title: 'At Risk', sub: '' }, { title: 'Overdue', sub: '' }, { title: 'Completed', sub: '' }]]} note="The same rules write a sentence saying why." />
+    <ul class="chip-row chip-row--list"><li class="chip">Flutter</li><li class="chip">Dart</li><li class="chip">Provider</li><li class="chip">SQLite</li><li class="chip">SharedPreferences</li></ul>
+  </section>
+  <section class="case-card reveal" id="built">
+    <h2>My part</h2>
+    <ul class="points">
+      <li><strong>Data layer</strong><span>SQLite, models, repositories and demo data.</span></li>
+      <li><strong>Rules and state</strong><span>The SLA rules and the one route screens use to reach data.</span></li>
+      <li><strong>Screens</strong><span>Dashboard, Insights and SLA settings, with their charts.</span></li>
+      <li><strong>Tests and fixes</strong><span>Most tests, plus fixes to teammates’ screens.</span></li>
+    </ul>
+    <p>Teammates built almost all of the sign-in, task, team, profile and activity screens.</p>
+  </section>
+  <section class="case-card reveal" id="limits">
+    <h2>Where it stands</h2>
+    <ul class="points">
+      <li><strong>Placeholder sign-in</strong><span>The password is only checked for length.</span></li>
+      <li><strong>One device</strong><span>Data is local, so a team cannot sync.</span></li>
+      <li><strong>Not released</strong><span>Coursework on seeded demo data.</span></li>
+    </ul>
+  </section>
+</ProjectPage>

@@ -1,0 +1,51 @@
+---
+import ProjectPage from '../../layouts/ProjectPage.astro';
+import Flow from '../../components/Flow.astro';
+---
+<ProjectPage
+  slug="medimatch"
+  title={'Case Study: MediMatch · Robert Tony Mitali Niyonkuru'}
+  description={'A Flutter prototype for finding pharmacies and hospitals in Rwanda by health insurance. A case study by Robert Niyonkuru.'}
+  lede={'A Flutter prototype for searching pharmacies, clinics and hospitals in Rwanda by the health insurance you hold.'}
+  status={'Prototype'}
+  statusClass="status--dev"
+  facts={[
+    { label: 'Role', value: 'App setup and insurance selection' },
+    { label: 'Team', value: 'Team project' },
+    { label: 'Year', value: '2026' },
+  ]}
+  actions={[
+    { label: 'View the repository', href: 'https://github.com/RobertNiyonkuru98/pharma_finder' },
+  ]}
+  media={[
+    { src: '/assets/img/medimatch-design.jpg', width: 1200, height: 872, alt: 'MediMatch designs: home, insurance selection and search screens', caption: 'Designs for the home, insurance and search screens. These are designs, not captures of the app.' },
+  ]}
+  toc={[
+    { id: 'how', title: 'How it works' },
+    { id: 'built', title: 'My part' },
+    { id: 'limits', title: 'Where it stands' },
+  ]}
+>
+  <section class="case-card reveal" id="how">
+    <h2>How it works</h2>
+    <Flow label="MediMatch: screens talk to Cubits, which read a sample facility list and save the insurance choice to Firestore" cols={[[{ title: 'Screens', sub: 'Flutter · search and insurance' }], [{ title: 'Cubits', sub: 'filtering and insurance choice' }], [{ title: 'Facility list', sub: 'sample data in the code' }, { title: 'Firestore', sub: 'saves your insurance' }]]} note="Guests can choose insurance without signing in." />
+    <ul class="chip-row chip-row--list"><li class="chip">Flutter</li><li class="chip">Dart</li><li class="chip">flutter_bloc</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li><li class="chip">geolocator</li></ul>
+  </section>
+  <section class="case-card reveal" id="built">
+    <h2>My part</h2>
+    <ul class="points">
+      <li><strong>App setup</strong><span>Project scaffold, contributing guide, first facilities screen and test.</span></li>
+      <li><strong>Insurance selection</strong><span>Most of the screen, its state and Cubit.</span></li>
+      <li><strong>Sign-in screens</strong><span>Restyling and part of login, sign-up and onboarding.</span></li>
+      <li><strong>Start-up errors</strong><span>A clear screen if Firebase cannot start.</span></li>
+    </ul>
+    <p>Teammates built the current SOS, profile, location, home and most search and authentication logic.</p>
+  </section>
+  <section class="case-card reveal" id="limits">
+    <h2>Where it stands</h2>
+    <ul class="points">
+      <li><strong>Sample data</strong><span>Facilities, distances, ratings and stock are typed into the code.</span></li>
+      <li><strong>Not released</strong><span>No verification process; needs your own Firebase project.</span></li>
+    </ul>
+  </section>
+</ProjectPage>

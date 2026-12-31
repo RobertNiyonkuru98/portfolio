@@ -1,0 +1,88 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/tailwind.css';
+import '../styles/site.css';
+
+const { title, description, page } = Astro.props;
+const SITE = 'https://portfoliotonyrobert.vercel.app';
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1");
+const file = path === '/' ? path : `${path}.html`;
+const canonical = new URL(file, SITE).href;
+const home = page === 'home';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Robert Tony Mitali Niyonkuru',
+  jobTitle: 'Software Engineer',
+  url: SITE,
+  address: { '@type': 'PostalAddress', addressLocality: 'Kigali', addressCountry: 'RW' },
+  sameAs: ['https://github.com/RobertNiyonkuru98', 'https://www.linkedin.com/in/robert-tony-mitali-niyonkuru-59036030b'],
+};
+const links = [
+  { label: 'Home', href: home ? '#top' : '/', current: false, dock: true, icon: 'M3 11.5 12 4l9 7.5M6 10v10h12V10' },
+  { label: 'Work', href: home ? '#work' : '/work.html', current: page === 'work', icon: 'M4 5h7v6H4zM13 5h7v10h-7zM4 13h7v6H4zM13 17h7v2h-7z' },
+  { label: 'About', href: home ? '#about' : '/about.html', current: page === 'about', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0' },
+  { label: 'Contact', href: home ? '#contact' : '/#contact', current: false, icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#070D0C">
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <Font cssVariable="--font-serif" preload />
+  <Font cssVariable="--font-sans" preload />
+  <Font cssVariable="--font-mono" />
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={`${SITE}/assets/og.png`}>
+  <meta name="twitter:card" content="summary_large_image">
+  {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
+  <script is:inline>document.documentElement.className += " js";</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Robert Niyonkuru, home">RM</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          {links.map((link) => (
+            <li class={link.dock ? 'dock-only' : undefined}>
+              <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d={link.icon}/></svg>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn--sm" href="/assets/Robert-Niyonkuru-Resume.pdf" target="_blank" rel="noopener noreferrer" title="Open my résumé (PDF)">
+          Résumé
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v14m0 0-5-5m5 5 5-5"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <span>© {new Date().getFullYear()} Robert Tony Mitali Niyonkuru</span>
+      <span>Built with care in Kigali</span>
+    </div>
+  </footer>
+  <script>import '../scripts/site.js';</script>
+</body>
+</html>

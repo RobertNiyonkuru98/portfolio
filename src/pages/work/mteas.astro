@@ -1,0 +1,61 @@
+---
+import ProjectPage from '../../layouts/ProjectPage.astro';
+import Flow from '../../components/Flow.astro';
+---
+<ProjectPage
+  slug="mteas"
+  title={'Case Study: MTEAS · Robert Tony Mitali Niyonkuru'}
+  description={'A home emergency-alert prototype triggered by voice, claps or a button. A case study by Robert Niyonkuru.'}
+  lede={'A home emergency-alert prototype: a spoken word and claps, or a button, start a countdown you can cancel, then alert a responder.'}
+  status={'Prototype with a live demo'}
+  statusClass="status--live"
+  facts={[
+    { label: 'Role', value: 'All of the code' },
+    { label: 'Built as', value: 'Course project, now personal' },
+    { label: 'Year', value: '2026' },
+  ]}
+  actions={[
+    { label: 'Open the live demo', href: 'https://voice-clap-trigger-system.vercel.app' },
+    { label: 'View the repository', href: 'https://github.com/RobertNiyonkuru98/VoiceClapTriggerSystem' },
+  ]}
+  media={[
+    { src: '/assets/img/mteas-simulator.jpg', width: 980, height: 900, alt: 'MTEAS running on a simulated ESP32 board: the countdown ends and a danger alert is logged', caption: 'The ESP32 build in the Wokwi simulator: countdown, then alert.' },
+  ]}
+  toc={[
+    { id: 'how', title: 'How it works' },
+    { id: 'built', title: 'What I built' },
+    { id: 'decisions', title: 'Decisions' },
+    { id: 'limits', title: 'Where it stands' },
+  ]}
+>
+  <section class="case-card reveal" id="how">
+    <h2>How it works</h2>
+    <Flow label="MTEAS: voice and claps or a button start a countdown, then the server sends the alert to a responder" cols={[[{ title: 'Voice and claps', sub: 'offline recognition' }, { title: 'Button', sub: '' }], [{ title: 'Countdown', sub: 'you can cancel it' }], [{ title: 'Server', sub: 'FastAPI · PostgreSQL' }], [{ title: 'Responder', sub: 'live alert over WebSocket' }]]} note="If sending fails, the alert is saved and sent again, without raising it twice." />
+    <ul class="chip-row chip-row--list"><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">PyQt6</li><li class="chip">React</li><li class="chip">Vosk</li><li class="chip">C / ESP-IDF</li><li class="chip">Capacitor</li><li class="chip">Tauri</li></ul>
+  </section>
+  <section class="case-card reveal" id="built">
+    <h2>What I built</h2>
+    <ul class="points">
+      <li><strong>Desktop client</strong><span>Wake word, clap count and countdown.</span></li>
+      <li><strong>Back end and consoles</strong><span>Alerts, responder and admin screens.</span></li>
+      <li><strong>Device and mobile</strong><span>Android app, Raspberry Pi version, C firmware in a simulator.</span></li>
+      <li><strong>Tests and CI</strong><span>Across Python, JavaScript and C.</span></li>
+    </ul>
+  </section>
+  <section class="case-card reveal" id="decisions">
+    <h2>Decisions</h2>
+    <ul class="points">
+      <li><strong>Offline speech</strong><span>No silent fallback to an online service.</span></li>
+      <li><strong>One responder wins</strong><span>Acknowledging is atomic.</span></li>
+      <li><strong>Same behaviour twice</strong><span>The C clap detector is tested against the Python one.</span></li>
+    </ul>
+  </section>
+  <section class="case-card reveal" id="limits">
+    <h2>Where it stands</h2>
+    <ul class="points">
+      <li><strong>Older live demo</strong><span>Mobile and desktop builds are only in the repository.</span></li>
+      <li><strong>No hardware test</strong><span>ESP32 and Pi builds have not run on real devices.</span></li>
+      <li><strong>No real users</strong><span>Not ready for real households.</span></li>
+    </ul>
+  </section>
+</ProjectPage>
