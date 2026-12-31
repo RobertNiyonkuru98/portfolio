@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { PROJECTS } from '../data/projects';
 import EVuze from '../components/projects/EVuze.astro';
 import MediMatch from '../components/projects/MediMatch.astro';
 import PulseTrack from '../components/projects/PulseTrack.astro';
@@ -45,15 +46,10 @@ const tools = ['TypeScript', 'Next.js', 'React', 'Node.js', 'Express', 'NestJS',
         </figure>
       </div>
       <ul class="hero__strip load" style="--d:420ms" aria-label="Projects">
-        {[
-          { name: 'E-Vuze', note: 'Healthcare platform', img: 'evuze.jpg', href: '/work/e-vuze.html' },
-          { name: 'MediMatch', note: 'Care by insurance', img: 'medimatch.jpg', href: 'https://github.com/RobertNiyonkuru98/pharma_finder' },
-          { name: 'PulseTrack', note: 'Deadline risk tracker', img: 'pulsetrack.jpg', href: 'https://github.com/RobertNiyonkuru98/pulsetrack_14' },
-          { name: 'MTEAS', note: 'Emergency alerts', img: 'mteas.jpg', href: 'https://voice-clap-trigger-system.vercel.app' },
-        ].map((p) => (
+        {PROJECTS.map((p) => (
           <li>
-            <a href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
-              <img src={`/assets/img/small/${p.img}`} alt="" width="160" height="100">
+            <a href={`/work/${p.slug}.html`}>
+              <img src={`/assets/img/small/${p.thumb}`} alt="" width="160" height="100">
               <span><strong>{p.name}</strong><small>{p.note}</small></span>
             </a>
           </li>

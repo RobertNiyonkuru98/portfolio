@@ -19,9 +19,10 @@ const person = {
   sameAs: ['https://github.com/RobertNiyonkuru98', 'https://www.linkedin.com/in/robert-tony-mitali-niyonkuru-59036030b'],
 };
 const links = [
-  { label: 'Work', href: home ? '#work' : '/work.html', current: page === 'work' },
-  { label: 'About', href: home ? '#about' : '/about.html', current: page === 'about' },
-  { label: 'Contact', href: home ? '#contact' : '/#contact', current: false },
+  { label: 'Home', href: home ? '#top' : '/', current: false, dock: true, icon: 'M3 11.5 12 4l9 7.5M6 10v10h12V10' },
+  { label: 'Work', href: home ? '#work' : '/work.html', current: page === 'work', icon: 'M4 5h7v6H4zM13 5h7v10h-7zM4 13h7v6H4zM13 17h7v2h-7z' },
+  { label: 'About', href: home ? '#about' : '/about.html', current: page === 'about', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0' },
+  { label: 'Contact', href: home ? '#contact' : '/#contact', current: false, icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
 ];
 ---
 <!DOCTYPE html>
@@ -53,11 +54,13 @@ const links = [
       <a href="/" class="brand" aria-label="Robert Niyonkuru, home">RM</a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          {links.map((link, i) => (
-            <>
-              {i > 0 && <li class="nav-sep" aria-hidden="true">·</li>}
-              <li><a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a></li>
-            </>
+          {links.map((link) => (
+            <li class={link.dock ? 'dock-only' : undefined}>
+              <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d={link.icon}/></svg>
+                {link.label}
+              </a>
+            </li>
           ))}
         </ul>
       </nav>

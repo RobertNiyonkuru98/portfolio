@@ -1,0 +1,69 @@
+---
+import ProjectPage from '../../layouts/ProjectPage.astro';
+---
+<ProjectPage
+  slug="medimatch"
+  title={'Case Study: MediMatch · Robert Tony Mitali Niyonkuru'}
+  description={'A Flutter prototype for finding pharmacies and hospitals in Rwanda by health insurance. A case study by Robert Niyonkuru.'}
+  lede={'A Flutter prototype for searching pharmacies, clinics and hospitals in Rwanda by the health insurance you hold.'}
+  status={'Prototype'}
+  statusClass="status--dev"
+  facts={[
+    { label: 'Role', value: 'App setup and insurance selection' },
+    { label: 'Team', value: 'Team project' },
+    { label: 'Year', value: '2026' },
+  ]}
+  actions={[
+    { label: 'View the repository', href: 'https://github.com/RobertNiyonkuru98/pharma_finder' },
+  ]}
+  media={[
+    { src: '/assets/img/medimatch-design.jpg', width: 1200, height: 872, alt: 'MediMatch designs: home, insurance selection and search screens', caption: 'Designs for the home, insurance and search screens. These are designs, not captures of the app.' },
+  ]}
+  toc={[
+    { id: 'problem', title: 'The goal' },
+    { id: 'built', title: 'What I built' },
+    { id: 'decisions', title: 'Decisions in my part' },
+    { id: 'stack', title: 'The stack' },
+    { id: 'limits', title: 'Where it stands' },
+  ]}
+>
+  <section class="case-card reveal" id="problem">
+    <h2>The goal</h2>
+    <p>A facility that does not accept your insurance can mean paying in full or going elsewhere. MediMatch aims to show which pharmacies, clinics and hospitals take your plan before you travel.</p>
+  </section>
+  <section class="case-card reveal" id="built">
+    <h2>What I built</h2>
+    <p>MediMatch is a team project. These parts are mine:</p>
+    <ul>
+      <li><strong>The start of the app.</strong> Project scaffold, contributing guide, and the first facilities screen with its Cubit, data model and test.</li>
+      <li><strong>Insurance selection.</strong> Most of the screen, its state and the Cubit behind it.</li>
+      <li><strong>Sign-in screens.</strong> Restyling and part of the login, sign-up and onboarding screens.</li>
+      <li><strong>Start-up failures.</strong> An error screen for when Firebase cannot start.</li>
+    </ul>
+    <p>Teammates built the current SOS, profile, location, home and most of the search, filtering and authentication logic.</p>
+  </section>
+  <section class="case-card reveal" id="decisions">
+    <h2>Decisions in my part</h2>
+    <ul>
+      <li><strong>Filtering lives in a Cubit,</strong> not in the widgets, so screens only draw the result.</li>
+      <li><strong>The insurance choice works without an account.</strong> Signed-in users have it saved to their profile; guests can still continue.</li>
+      <li><strong>A failed start says so.</strong> If Firebase cannot start, the app shows an error screen and not an endless spinner.</li>
+    </ul>
+  </section>
+  <section class="case-card reveal" id="stack">
+    <h2>The stack</h2>
+    <table class="spec"><tbody>
+      <tr><th>App</th><td>Flutter, Dart, flutter_bloc</td></tr>
+      <tr><th>Services</th><td>Firebase Authentication and Cloud Firestore</td></tr>
+      <tr><th>Location</th><td>geolocator, geocoding</td></tr>
+    </tbody></table>
+  </section>
+  <section class="case-card reveal" id="limits">
+    <h2>Where it stands</h2>
+    <ul>
+      <li><strong>Sample data.</strong> The facility list, distances, ratings and stock flags are written into the code.</li>
+      <li><strong>No verification.</strong> There is no real facility data or process to check it.</li>
+      <li><strong>Not released.</strong> Running it needs your own Firebase project.</li>
+    </ul>
+  </section>
+</ProjectPage>

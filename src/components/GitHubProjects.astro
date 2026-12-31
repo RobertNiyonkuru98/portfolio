@@ -20,5 +20,5 @@ const groups = [
 ---
 <div id="panel-github" data-panel>
   <p class="body">{repos.length} public repositories: coursework, experiments and side projects. Forks and empty or duplicate repositories are left out. Snapshot taken {data.fetched}.</p>
-  <RepoExplorer client:visible groups={groups} />
+  <RepoExplorer client:idle groups={groups} />
 </div>

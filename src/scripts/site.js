@@ -204,3 +204,16 @@
     try { localStorage.setItem("motion", off ? "off" : "on"); } catch (e) {}
   });
 })();
+
+/* ---- Case study contents: mark the section on screen. ---- */
+(function () {
+  var links = document.querySelectorAll(".toc a");
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + entry.target.id); });
+    });
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  document.querySelectorAll(".case-card[id]").forEach(function (s) { io.observe(s); });
+})();

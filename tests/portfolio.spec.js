@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/work.html', '/about.html', '/work/e-vuze.html'];
+const PAGES = ['/', '/work.html', '/about.html', '/work/e-vuze.html', '/work/medimatch.html', '/work/pulsetrack.html', '/work/mteas.html'];
 const WIDTHS = [1440, 1024, 768, 390];
 
 test.describe('pages', () => {
@@ -216,4 +216,16 @@ test('filtered panels leave no gap on desktop', async ({ page }) => {
   await expect(page.locator('.project.is-wide:visible')).toHaveCount(1);
   await page.getByRole('button', { name: 'All' }).click();
   await expect(page.locator('.project.is-wide:visible')).toHaveCount(2);
+});
+
+test('each project page links on to the next, and the phone dock reaches every section', async ({ page }) => {
+  await page.goto('/work/e-vuze.html');
+  for (const next of ['medimatch', 'pulsetrack', 'mteas', 'e-vuze']) {
+    await page.locator('.next-card').click();
+    await expect(page).toHaveURL(new RegExp(`/work/${next}\\.html$`));
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const name of ['Home', 'Work', 'About', 'Contact']) {
+    await expect(page.locator('.nav-links a', { hasText: name })).toBeInViewport({ ratio: 1 });
+  }
 });

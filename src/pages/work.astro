@@ -5,13 +5,21 @@ import MediMatch from '../components/projects/MediMatch.astro';
 import PulseTrack from '../components/projects/PulseTrack.astro';
 import Mteas from '../components/projects/Mteas.astro';
 import GitHubProjects from '../components/GitHubProjects.astro';
+import github from '../data/github.json';
+import notes from '../data/repo-notes.json';
+
+const repoCount = github.repos.filter((r) => !notes.hide.includes(r.name)).length;
 ---
 <Layout title="Work · Robert Tony Mitali Niyonkuru" description="Projects by Robert Niyonkuru, software engineer in Kigali: the E-Vuze healthcare platform, MediMatch, PulseTrack and the MTEAS emergency alert system." page="work">
-    <section class="case-head">
+    <section class="page-hero">
       <div class="container">
-        <p class="eyebrow"><span class="idx">01</span> Selected work</p>
-        <h1 class="display">Work</h1>
-        <p class="lede">Four projects, each with something you can open: a case study, a repository, or a live demo.</p>
+        <p class="eyebrow">Selected work</p>
+        <h1 class="display page-hero__title">Work you can <em>open.</em></h1>
+        <p class="lede">Four featured projects, each with a case study, and every public repository one tab away.</p>
+        <dl class="case-facts">
+          <div><dt>Featured</dt><dd class="stat">4</dd></div>
+          <div><dt>Public repositories</dt><dd class="stat">{repoCount}</dd></div>
+        </dl>
       </div>
     </section>
 

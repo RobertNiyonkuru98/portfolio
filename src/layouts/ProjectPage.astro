@@ -1,0 +1,54 @@
+---
+import Layout from './Layout.astro';
+import { PROJECTS } from '../data/projects';
+
+// Shared shape of a case study: hero, screenshots on a tilted stage, contents beside cards.
+const { slug, title, description, lede, status, statusClass = '', facts, actions = [], toc, media } = Astro.props;
+const index = PROJECTS.findIndex((p) => p.slug === slug);
+const project = PROJECTS[index];
+const next = PROJECTS[(index + 1) % PROJECTS.length];
+---
+<Layout title={title} description={description} page="case">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="switcher" aria-label="Projects">
+        {PROJECTS.map((p) => <a href={`/work/${p.slug}.html`} aria-current={p.slug === slug ? 'page' : undefined}>{p.name}</a>)}
+      </nav>
+      <p class="eyebrow">Case study {String(index + 1).padStart(2, '0')}</p>
+      <h1 class="display page-hero__title">{project.name}</h1>
+      <p class="lede">{lede}</p>
+      <div class="page-hero__row">
+        <span class={`status ${statusClass}`}>{status}</span>
+        {actions.map((a, i) => <a class={i === 0 ? 'btn btn--primary' : 'btn'} href={a.href} target="_blank" rel="noopener noreferrer">{a.label}</a>)}
+      </div>
+      <dl class="case-facts">
+        {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="container">
+      {media.map((m, i) => (
+        <figure class="case-media">
+          <img src={m.src} alt={m.alt} width={m.width} height={m.height} fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'}>
+          <figcaption>{m.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <div class="container case-body">
+    <nav class="toc" aria-label="On this page">
+      <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.title}</a></li>)}</ul>
+    </nav>
+    <div class="case-cards"><slot /></div>
+  </div>
+
+  <div class="container">
+    <a class="next-card" href={`/work/${next.slug}.html`}>
+      <span><small>Next project</small><strong>{next.name}</strong><em>{next.note}</em></span>
+      <img src={`/assets/img/small/${next.thumb}`} alt="" width="160" height="100" loading="lazy">
+    </a>
+  </div>
+</Layout>

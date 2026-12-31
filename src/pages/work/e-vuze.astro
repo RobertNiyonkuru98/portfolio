@@ -1,48 +1,38 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import ProjectPage from '../../layouts/ProjectPage.astro';
 ---
-<Layout title="Case Study: E-Vuze · Robert Tony Mitali Niyonkuru" description="How E-Vuze helps patients in Rwanda find medicine in stock nearby and book hospital appointments. A case study by Robert Niyonkuru." page="case">
-    <section class="case-head">
-      <div class="container">
-        <p class="eyebrow">Case study</p>
-        <div style="margin-top:14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap">
-          <h1 class="display">E-Vuze</h1>
-          <span class="status status--dev">In active development</span>
-        </div>
-        <p class="lede" style="margin-top:18px; max-width:62ch">Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory.</p>
-        <dl class="case-facts">
-          <div><dt>Role</dt><dd>Chief Product Officer &amp; Backend Developer</dd></div>
-          <div><dt>Year</dt><dd>2025–2026</dd></div>
-          <div><dt>Region</dt><dd>Kigali, Rwanda</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" style="padding:44px 0 0">
-      <div class="container">
-        <figure class="case-media reveal">
-          <img src="/assets/img/evuze-patient.png" alt="E-Vuze patient dashboard: two pending orders, the next collection, and a map of nearby pharmacies" width="1280" height="880" fetchpriority="high">
-          <figcaption>Patient dashboard, captured during December 2026. Names, orders and prices are seeded demo data.</figcaption>
-        </figure>
-
-        <figure class="case-media reveal" style="margin-top:24px">
-          <img src="/assets/img/evuze-orders.png" alt="E-Vuze order workbench: a queue of orders beside the selected order record and inspector" width="1280" height="880" loading="lazy">
-          <figcaption>Order workbench: queue, record and inspector on one route. Seeded demo data.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
+<ProjectPage
+  slug="e-vuze"
+  title="Case Study: E-Vuze · Robert Tony Mitali Niyonkuru"
+  description="How E-Vuze helps patients in Rwanda find medicine in stock nearby and book hospital appointments. A case study by Robert Niyonkuru."
+  lede="Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory."
+  status="In active development"
+  statusClass="status--dev"
+  facts={[
+    { label: 'Role', value: 'Chief Product Officer & Backend Developer' },
+    { label: 'Year', value: '2025–2026' },
+    { label: 'Region', value: 'Kigali, Rwanda' },
+  ]}
+  media={[
+    { src: '/assets/img/evuze-patient.png', width: 1280, height: 880, alt: 'E-Vuze patient dashboard: two pending orders, the next collection, and a map of nearby pharmacies', caption: 'Patient dashboard, captured during December 2026. Names, orders and prices are seeded demo data.' },
+    { src: '/assets/img/evuze-orders.png', width: 1280, height: 880, alt: 'E-Vuze order workbench: a queue of orders beside the selected order record and inspector', caption: 'Order workbench: queue, record and inspector on one route. Seeded demo data.' },
+  ]}
+  toc={[
+    { id: 'problem', title: 'The problem' },
+    { id: 'built', title: 'What I built' },
+    { id: 'timeline', title: 'How it went' },
+    { id: 'decisions', title: 'Decisions that shaped it' },
+    { id: 'stack', title: 'The stack' },
+    { id: 'learned', title: 'What I learned' },
+  ]}
+>
+  <section class="case-card reveal" id="problem">
         <h2>The problem</h2>
         <p>A patient looking for a prescribed medicine can end up going from pharmacy to pharmacy, because they cannot see in advance which one has it in stock.</p>
         <p>Hospital outpatient appointments face a parallel bottleneck: people arrive early without knowing department capacity, so queues form before any clinician has started.</p>
         <p>Smaller pharmacies still track batch expiries and stock thresholds in ledgers or disconnected spreadsheets, which makes restocking reactive: they find out something ran out when a patient is at the counter.</p>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
+  </section>
+  <section class="case-card reveal" id="built">
         <h2>What I built</h2>
         <p>E-Vuze is a team project, and others wrote much of the earlier code. As Chief Product Officer I have led product planning since August 2025: the idea, the plan for the first prototype and the phases that followed, all before and alongside the code. The engineering below is my part, mostly from December 2026, built with AI assistance that I directed.</p>
         <ol>
@@ -51,11 +41,8 @@ import Layout from '../../layouts/Layout.astro';
           <li><strong>The web portals.</strong> A shared shell and role-by-role redesign, sign-up and verification, a pharmacy order workbench and a cashier screen.</li>
           <li><strong>Operations.</strong> A staging deployment with error tracking, traces and logs, a keep-warm job, and a backup restore drill that passed.</li>
         </ol>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
+  </section>
+  <section class="case-card reveal" id="timeline">
         <h2>How it went</h2>
         <table class="spec">
           <tbody>
@@ -66,22 +53,16 @@ import Layout from '../../layouts/Layout.astro';
             <tr><th>Dec 2026</th><td>Security fixes, the web redesign, the patient app's first beta builds and staging operations.</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
+  </section>
+  <section class="case-card reveal" id="decisions">
         <h2>Decisions that shaped it</h2>
         <ul>
           <li><strong>Cash first.</strong> Online payment is built behind a switch that is off by default.</li>
           <li><strong>One session per device.</strong> Tokens rotate, and a replayed token is detected.</li>
           <li><strong>Location is not stored.</strong> Search uses it to rank results and then drops it.</li>
         </ul>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
+  </section>
+  <section class="case-card reveal" id="stack">
         <h2>The stack</h2>
         <p>E-Vuze runs on staging and has not been released to the public.</p>
         <table class="spec">
@@ -93,29 +74,13 @@ import Layout from '../../layouts/Layout.astro';
             <tr><th>Testing</th><td>Unit, database and end-to-end tests; build and lint gates in CI</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
+  </section>
+  <section class="case-card reveal" id="learned">
         <h2>What I learned</h2>
         <ul>
           <li><strong>Quote what you charge.</strong> The delivery quote drifted from the order's flat fee; aligning them mattered more than the design polish around it.</li>
           <li><strong>The safest location data is the data you never store.</strong> Once the server stopped keeping location, there was nothing to protect or explain.</li>
           <li><strong>An empty state is a feature.</strong> Turning missing vitals, missing receipts and missing scans into clear messages with an action removed a whole class of "where is my data" confusion.</li>
         </ul>
-      </div>
-    </section>
-
-    <section class="case-section" style="border-bottom:1px solid var(--hairline)">
-      <div class="container">
-        <div class="next-project" style="border-top:0; margin-top:0; padding-top:0">
-          <span class="mono">More work</span>
-          <a class="link-arrow" href="/work.html">MediMatch, PulseTrack and MTEAS
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  
-</Layout>
+  </section>
+</ProjectPage>

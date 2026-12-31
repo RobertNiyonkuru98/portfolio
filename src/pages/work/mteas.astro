@@ -1,0 +1,70 @@
+---
+import ProjectPage from '../../layouts/ProjectPage.astro';
+---
+<ProjectPage
+  slug="mteas"
+  title={'Case Study: MTEAS · Robert Tony Mitali Niyonkuru'}
+  description={'A home emergency-alert prototype triggered by voice, claps or a button. A case study by Robert Niyonkuru.'}
+  lede={'A home emergency-alert prototype: a spoken word and claps, or a button, start a countdown you can cancel, then alert a responder.'}
+  status={'Prototype with a live demo'}
+  statusClass="status--live"
+  facts={[
+    { label: 'Role', value: 'All of the code' },
+    { label: 'Built as', value: 'Course project, now personal' },
+    { label: 'Year', value: '2026' },
+  ]}
+  actions={[
+    { label: 'Open the live demo', href: 'https://voice-clap-trigger-system.vercel.app' },
+    { label: 'View the repository', href: 'https://github.com/RobertNiyonkuru98/VoiceClapTriggerSystem' },
+  ]}
+  media={[
+    { src: '/assets/img/mteas-simulator.jpg', width: 980, height: 900, alt: 'MTEAS running on a simulated ESP32 board: the countdown ends and a danger alert is logged', caption: 'The ESP32 build in the Wokwi simulator: countdown, then alert.' },
+  ]}
+  toc={[
+    { id: 'problem', title: 'The idea' },
+    { id: 'built', title: 'What I built' },
+    { id: 'decisions', title: 'Decisions that shaped it' },
+    { id: 'stack', title: 'The stack' },
+    { id: 'limits', title: 'Where it stands' },
+  ]}
+>
+  <section class="case-card reveal" id="problem">
+    <h2>The idea</h2>
+    <p>In an emergency you may not be able to reach a phone. MTEAS connects the person in danger, a responder and an administrator, and checks more than one signal before it raises an alert.</p>
+  </section>
+  <section class="case-card reveal" id="built">
+    <h2>What I built</h2>
+    <ul>
+      <li><strong>Desktop client.</strong> PyQt6, with wake-word, clap-count and countdown logic.</li>
+      <li><strong>Back end.</strong> FastAPI and PostgreSQL, with WebSocket alerts.</li>
+      <li><strong>Web consoles.</strong> React screens for responders and administrators.</li>
+      <li><strong>Device and mobile builds.</strong> An Android app, a desktop shell, a Raspberry Pi version and C firmware run in a simulator.</li>
+      <li><strong>Tests and CI.</strong> Automated tests across the Python, JavaScript and C code.</li>
+    </ul>
+  </section>
+  <section class="case-card reveal" id="decisions">
+    <h2>Decisions that shaped it</h2>
+    <ul>
+      <li><strong>Speech is recognised offline.</strong> Vosk runs on the device, with no silent fallback to an online service.</li>
+      <li><strong>Alerts survive a lost connection.</strong> A failed alert is saved and resent with an ID, so the server does not raise it twice.</li>
+      <li><strong>Only one responder wins.</strong> Acknowledging is an atomic compare-and-set.</li>
+      <li><strong>Two languages, one behaviour.</strong> The C clap detector is tested for parity with the Python one.</li>
+    </ul>
+  </section>
+  <section class="case-card reveal" id="stack">
+    <h2>The stack</h2>
+    <table class="spec"><tbody>
+      <tr><th>Back end</th><td>Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, WebSocket</td></tr>
+      <tr><th>Clients</th><td>PyQt6, React, Vite, Tauri, Capacitor</td></tr>
+      <tr><th>Device</th><td>C, ESP-IDF, Vosk</td></tr>
+    </tbody></table>
+  </section>
+  <section class="case-card reveal" id="limits">
+    <h2>Where it stands</h2>
+    <ul>
+      <li><strong>The live demo is an earlier version.</strong> The mobile and desktop builds are newer and are only in the repository.</li>
+      <li><strong>Not tested on hardware.</strong> The ESP32 and Raspberry Pi builds have not run on real devices.</li>
+      <li><strong>No real users.</strong> It is not ready for use in real households.</li>
+    </ul>
+  </section>
+</ProjectPage>
