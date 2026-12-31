@@ -4,8 +4,9 @@ import '../styles/site.css';
 
 const { title, description, page } = Astro.props;
 const SITE = 'https://portfoliotonyrobert.vercel.app';
-const path = Astro.url.pathname.replace(/index(\.html)?$/, '').replace(/\.html$/, '');
-const canonical = new URL(path, SITE).href;
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1");
+const file = path === '/' ? path : `${path}.html`;
+const canonical = new URL(file, SITE).href;
 const home = page === 'home';
 const links = [
   { label: 'Work', href: home ? '#work' : '/work.html', current: page === 'work' },
