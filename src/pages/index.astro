@@ -4,10 +4,21 @@ import EVuze from '../components/projects/EVuze.astro';
 import MediMatch from '../components/projects/MediMatch.astro';
 import PulseTrack from '../components/projects/PulseTrack.astro';
 import Mteas from '../components/projects/Mteas.astro';
+import LightRays from '../components/LightRays';
+import DotGrid from '../components/DotGrid';
+import ShinyText from '../components/ShinyText';
+import ToolLoop from '../components/ToolLoop';
+
+// Canvas effects load only on larger screens, and never when reduced motion is requested.
+const fx = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
+const tools = ['TypeScript', 'Next.js', 'React', 'Node.js', 'Express', 'NestJS', 'Python', 'PostgreSQL', 'Prisma', 'Flutter', 'Docker', 'Playwright', 'Git', 'Linux'];
 ---
 <Layout title="Robert Tony Mitali Niyonkuru · Software Engineer" description="Robert Niyonkuru is a software engineer in Kigali, Rwanda, building healthcare software for web and mobile: E-Vuze, MediMatch and PulseTrack." page="home">
     <!-- Hero -->
     <section class="hero" id="top">
+      <div class="hero__fx" aria-hidden="true">
+        <LightRays client:media={fx} raysOrigin="top-center" raysColor="#5EE6B0" raysSpeed={0.8} lightSpread={0.9} rayLength={1.6} followMouse mouseInfluence={0.08} />
+      </div>
       <div class="container">
       <div class="hero__panel">
         <div class="hero__text">
@@ -15,7 +26,7 @@ import Mteas from '../components/projects/Mteas.astro';
           <h1 class="display load" style="--d:140ms">I build software that puts <em>care</em> within reach.</h1>
           <p class="lede load" style="--d:220ms">I'm Robert Niyonkuru. I lead product on E-Vuze, a healthcare access platform, and build web, mobile and emergency-alert software.</p>
           <div class="hero__pill load" style="--d:300ms">
-            <span class="pill"><span class="pill__dot" aria-hidden="true"></span>Available now · internships and junior roles</span>
+            <span class="pill"><span class="pill__dot" aria-hidden="true"></span><ShinyText client:media={fx} text="Available now · internships and junior roles" color="#CFE3DB" shineColor="#FFFFFF" speed={3} delay={2} /></span>
           </div>
           <div class="hero__actions load" style="--d:370ms">
             <a class="btn btn--primary" href="#work">
@@ -51,11 +62,15 @@ import Mteas from '../components/projects/Mteas.astro';
       </div>
     </section>
 
+    <div class="toolband">
+      <ToolLoop client:visible tools={tools} />
+    </div>
+
     <!-- Selected work -->
     <section class="section" id="work">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="eyebrow"><span class="idx">01</span> Selected work</h2>
+          <h2 class="headline">Selected <em>work</em></h2>
           <div class="section-head__filters" role="group" aria-label="Filter projects">
             <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" type="button" data-filter="healthcare" aria-pressed="false">Healthcare</button>
@@ -122,14 +137,14 @@ import Mteas from '../components/projects/Mteas.astro';
             <div><dt>Focus</dt><dd>Web platforms, mobile, applied ML</dd></div>
           </dl>
         </div>
-        <div class="tools reveal" aria-label="Tools I work with">
-          <span>TypeScript</span><span>Next.js</span><span>React</span><span>Node.js</span><span>Express</span><span>NestJS</span><span>Python</span><span>PostgreSQL</span><span>Prisma</span><span>Flutter</span><span>Docker</span><span>Playwright</span><span>Git</span><span>Linux</span>
-        </div>
       </div>
     </section>
 
     <!-- Contact -->
     <section class="contact" id="contact">
+      <div class="contact__fx" aria-hidden="true">
+        <DotGrid client:media={fx} dotSize={3} gap={26} baseColor="#17302A" activeColor="#5EE6B0" proximity={110} />
+      </div>
       <div class="container">
         <h2 class="display reveal">Let's build <em>something.</em></h2>
         <div class="reveal">

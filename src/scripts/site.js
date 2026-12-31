@@ -182,7 +182,7 @@
    Plain-JS take on React Bits "SpotlightCard" (reactbits.dev). Mouse only. ---- */
 (function () {
   if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
-  document.querySelectorAll(".project").forEach(function (card) {
+  document.querySelectorAll(".project, .cap").forEach(function (card) {
     card.classList.add("has-spotlight");
     card.addEventListener("pointermove", function (e) {
       var box = card.getBoundingClientRect();

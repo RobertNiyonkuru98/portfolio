@@ -7,7 +7,7 @@
   --color-background: var(--canvas);
   --color-foreground: var(--ink);
   --color-primary: var(--action);
-  --color-primary-foreground: #fff;
+  --color-primary-foreground: var(--on-action);
   --color-accent: var(--wash);
   --color-accent-foreground: var(--ink);
   --color-input: var(--hairline);
