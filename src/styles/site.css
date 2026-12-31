@@ -18,9 +18,9 @@
   --clay-wash: #FFEDE7;
   --amber: #8A6A1F;
 
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
 
   --radius-sm: 8px;
   --radius-md: 12px;
