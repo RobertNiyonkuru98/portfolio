@@ -30,7 +30,7 @@ test('every image loads and has alt text', async ({ page }) => {
   for (const path of PAGES) {
     await page.goto(path, { waitUntil: 'networkidle' });
     const bad = await page.evaluate(() => [...document.querySelectorAll('img')]
-      .filter((i) => !i.complete || i.naturalWidth === 0 || !i.getAttribute('alt'))
+      .filter((i) => !i.complete || i.naturalWidth === 0 || (!i.getAttribute('alt') && !(i.hasAttribute('alt') && i.closest('a')?.innerText.trim())))
       .map((i) => i.getAttribute('src')));
     expect(bad, path).toEqual([]);
   }
@@ -166,4 +166,14 @@ test('repository search and language filter narrow the list', async ({ page }) =
   await page.getByRole('button', { name: 'Python', exact: true }).click();
   await expect.poll(() => repos.count()).toBeLessThan(all);
   for (const meta of await page.locator('.repo .mono').allInnerTexts()) expect(meta).toContain('Python');
+});
+
+test('every project is linked from the first screen, desktop and phone', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const links = page.locator('.hero__strip a');
+  await expect(links).toHaveCount(4);
+  for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 0.9 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 0.9 });
 });

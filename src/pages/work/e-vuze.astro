@@ -56,6 +56,32 @@ import Layout from '../../layouts/Layout.astro';
 
     <section class="case-section">
       <div class="container">
+        <h2>How it went</h2>
+        <table class="spec">
+          <tbody>
+            <tr><th>Aug to Dec 2025</th><td>The idea, the product plan and the plan for the first prototype, before any code.</td></tr>
+            <tr><th>Dec 2025</th><td>Back-end repository started.</td></tr>
+            <tr><th>Jan 2026</th><td>Web app started.</td></tr>
+            <tr><th>Aug 2026</th><td>Patient mobile app started.</td></tr>
+            <tr><th>Dec 2026</th><td>Security fixes, the web redesign, the patient app's first beta builds and staging operations.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2>Decisions that shaped it</h2>
+        <ul>
+          <li><strong>Cash first.</strong> Online payment is built behind a switch that is off by default.</li>
+          <li><strong>One session per device.</strong> Tokens rotate, and a replayed token is detected.</li>
+          <li><strong>Location is not stored.</strong> Search uses it to rank results and then drops it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
         <h2>The stack</h2>
         <p>E-Vuze runs on staging and has not been released to the public.</p>
         <table class="spec">
@@ -75,7 +101,7 @@ import Layout from '../../layouts/Layout.astro';
         <h2>What I learned</h2>
         <ul>
           <li><strong>Quote what you charge.</strong> The delivery quote drifted from the order's flat fee; aligning them mattered more than the design polish around it.</li>
-          <li><strong>The safest location data is the data you never store.</strong> Search needs a location to rank results, but the server does not keep it.</li>
+          <li><strong>The safest location data is the data you never store.</strong> Once the server stopped keeping location, there was nothing to protect or explain.</li>
           <li><strong>An empty state is a feature.</strong> Turning missing vitals, missing receipts and missing scans into clear messages with an action removed a whole class of "where is my data" confusion.</li>
         </ul>
       </div>

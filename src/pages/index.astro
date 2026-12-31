@@ -13,8 +13,7 @@ import Mteas from '../components/projects/Mteas.astro';
         <div class="hero__text">
           <p class="eyebrow load" style="--d:60ms">Software engineer · Kigali, Rwanda</p>
           <h1 class="display load" style="--d:140ms">I build software that puts <em>care</em> within reach.</h1>
-          <p class="lede load" style="--d:220ms">I'm Robert Niyonkuru, a software engineer in Kigali. At Ubwenge Lab I lead product and build the backend for E-Vuze, a healthcare access platform. I also ship Flutter apps (MediMatch, PulseTrack) and a voice-triggered emergency system, MTEAS.</p>
-          <p class="hero__meta mono load" style="--d:260ms">Web platforms · Mobile apps · Applied ML · Kigali and remote</p>
+          <p class="lede load" style="--d:220ms">I'm Robert Niyonkuru. I lead product on E-Vuze, a healthcare access platform, and build web, mobile and emergency-alert software.</p>
           <div class="hero__pill load" style="--d:300ms">
             <span class="pill"><span class="pill__dot" aria-hidden="true"></span>Available now · internships and junior roles</span>
           </div>
@@ -34,6 +33,21 @@ import Mteas from '../components/projects/Mteas.astro';
           <figcaption class="hero__caption">Robert Tony Mitali Niyonkuru · Software Engineer</figcaption>
         </figure>
       </div>
+      <ul class="hero__strip load" style="--d:420ms" aria-label="Projects">
+        {[
+          { name: 'E-Vuze', note: 'Healthcare platform', img: 'evuze-patient.png', href: '/work/e-vuze.html' },
+          { name: 'MediMatch', note: 'Care by insurance', img: 'medimatch-design.jpg', href: 'https://github.com/RobertNiyonkuru98/pharma_finder' },
+          { name: 'PulseTrack', note: 'Deadline risk tracker', img: 'pulsetrack-design.jpg', href: 'https://github.com/RobertNiyonkuru98/pulsetrack_14' },
+          { name: 'MTEAS', note: 'Emergency alerts', img: 'mteas-simulator.jpg', href: 'https://voice-clap-trigger-system.vercel.app' },
+        ].map((p) => (
+          <li>
+            <a href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+              <img src={`/assets/img/${p.img}`} alt="" width="160" height="100">
+              <span><strong>{p.name}</strong><small>{p.note}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
       </div>
     </section>
 
