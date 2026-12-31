@@ -1,6 +1,6 @@
-const { defineConfig } = require('@playwright/test');
+import { defineConfig } from '@playwright/test';
 
-module.exports = defineConfig({
+export default defineConfig({
   testDir: './tests',
   timeout: 30000,
   retries: 0,
@@ -11,10 +11,10 @@ module.exports = defineConfig({
     trace: 'off',
   },
   webServer: {
-    command: 'python -m http.server 8089 --bind 127.0.0.1',
+    command: 'npm run serve -- --ignore-lock',
     url: 'http://127.0.0.1:8089/index.html',
     reuseExistingServer: true,
-    timeout: 20000,
+    timeout: 120000,
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
 });

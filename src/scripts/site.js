@@ -145,3 +145,35 @@
     onScroll();
   }
 })();
+
+/* ---- Work page tabs. Without JS both lists stay visible. ---- */
+(function () {
+  var list = document.querySelector('[role="tablist"]');
+  if (!list) return;
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", t.id);
+      if (on) panel.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      select(tab);
+      history.replaceState(null, "", tab.id === "tab-github" ? "#github" : location.pathname);
+    });
+    tab.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+  list.hidden = false;
+  select(tabs[location.hash === "#github" ? 1 : 0]);
+})();

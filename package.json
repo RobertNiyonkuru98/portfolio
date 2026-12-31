@@ -2,12 +2,24 @@
   "name": "portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Robert Niyonkuru portfolio: static site checked with Playwright",
+  "description": "Robert Niyonkuru portfolio: Astro static site checked with Playwright",
   "scripts": {
-    "serve": "python -m http.server 8089 --bind 127.0.0.1",
-    "test": "playwright test"
+    "dev": "astro dev",
+    "build": "astro build",
+    "serve": "astro preview --host 127.0.0.1 --port 8089",
+    "github": "node scripts/fetch-github.mjs",
+    "test": "astro build && playwright test",
+    "resume": "node resume/render.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.0"
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

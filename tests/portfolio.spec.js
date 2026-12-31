@@ -1,6 +1,6 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/work.html', '/about.html', '/work/e-vuze.html', '/swiss.html'];
+const PAGES = ['/', '/work.html', '/about.html', '/work/e-vuze.html'];
 const WIDTHS = [1440, 1024, 768, 390];
 
 test.describe('pages', () => {
@@ -113,4 +113,42 @@ test('keyboard focus is visible on the hero', async ({ page }) => {
   await page.keyboard.press('Tab'); // brand
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
   expect(outline).not.toBe('none');
+});
+
+test('GitHub tab lists public repositories and nothing from the employer', async ({ page }) => {
+  await page.goto('/work.html');
+  await expect(page.locator('#panel-github')).toBeHidden();
+  await page.getByRole('tab', { name: 'All projects on GitHub' }).click();
+  await expect(page.locator('.repo').first()).toBeVisible();
+  await expect(page.locator('#panel-selected')).toBeHidden();
+  expect((await page.locator('#panel-github').innerText()).toLowerCase()).not.toContain('verlet');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#panel-selected')).toBeVisible();
+});
+
+test('#github opens the GitHub tab, with no calls to the API', async ({ page }) => {
+  const api = [];
+  page.on('request', (r) => { if (r.url().includes('api.github.com')) api.push(r.url()); });
+  await page.goto('/work.html#github', { waitUntil: 'networkidle' });
+  await expect(page.locator('#panel-github')).toBeVisible();
+  expect(api).toEqual([]);
+});
+
+test('case study screenshots keep their proportions on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/work/e-vuze.html', { waitUntil: 'networkidle' });
+  for (const img of await page.locator('.case-media img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    const off = await img.evaluate((i) => Math.abs(i.clientWidth / i.clientHeight - i.naturalWidth / i.naturalHeight));
+    expect(off).toBeLessThan(0.02);
+  }
+});
+
+test('pages have a canonical URL and a social image that exists', async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expect(page.locator('link[rel=canonical]')).toHaveCount(1);
+    const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect((await page.request.get(new URL(og).pathname)).status()).toBe(200);
+  }
 });

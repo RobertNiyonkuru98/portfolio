@@ -1,0 +1,20 @@
+---
+import data from '../data/github.json';
+
+const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<div id="panel-github" data-panel>
+  <p class="eyebrow">{data.repos.length} public repositories</p>
+  <p class="body">Coursework, experiments and side projects, newest first. Forks are left out. Snapshot taken {data.fetched}.</p>
+  <ul class="repos">
+    {data.repos.map((repo) => (
+      <li>
+        <a class="repo" href={repo.url} target="_blank" rel="noopener noreferrer">
+          <strong>{repo.name}</strong>
+          {repo.description && <p>{repo.description}</p>}
+          <span class="mono">{[repo.language, repo.stars > 0 && `${repo.stars} ★`, month.format(new Date(repo.pushed))].filter(Boolean).join(' · ')}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

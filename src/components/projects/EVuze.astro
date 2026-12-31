@@ -1,0 +1,30 @@
+---
+const { pharmacy = false } = Astro.props;
+---
+<article class="project reveal" data-cat="healthcare">
+            <div class="project__media">
+              <div class="project__frame">
+                <img src={pharmacy ? '/assets/img/evuze-pharmacy.png' : '/assets/img/evuze-patient.png'} alt={pharmacy ? 'E-Vuze pharmacy dashboard showing orders to dispense and stock below reorder level' : 'E-Vuze patient dashboard showing an active order, prescriptions and nearby pharmacies'} loading="lazy" width="1440" height={pharmacy ? 1000 : 1046}>
+              </div>
+              <p class="project__caption">{pharmacy ? 'Pharmacy dashboard: orders to dispense, stock alert' : 'Patient dashboard: orders, prescriptions and pharmacies nearby'}</p>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__num" aria-hidden="true">01</span><h3 class="title-md">E-Vuze</h3>
+                <span class="status status--dev">In active development</span>
+              </div>
+              <p class="project__desc">Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory in real time.</p>
+              <p class="project__proof"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>One platform for patients, pharmacies and hospitals: API, four web portals and a Playwright role suite.</span></p>
+              <div class="project__meta">
+                <div class="chip-row">
+                  <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Leaflet</span>
+                </div>
+                <span class="mono">2025–2026</span>
+              </div>
+              <div class="project__foot">
+                <a class="link-arrow" href="/work/e-vuze.html">Read case study
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
