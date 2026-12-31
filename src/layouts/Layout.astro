@@ -3,7 +3,7 @@ import '../styles/tailwind.css';
 import '../styles/site.css';
 
 const { title, description, page } = Astro.props;
-const SITE = 'https://portfolio-ubwenges-projects.vercel.app';
+const SITE = 'https://portfoliotonyrobert.vercel.app';
 const path = Astro.url.pathname.replace(/index(\.html)?$/, '').replace(/\.html$/, '');
 const canonical = new URL(path, SITE).href;
 const home = page === 'home';
