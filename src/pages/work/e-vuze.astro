@@ -9,7 +9,7 @@ import Layout from '../../layouts/Layout.astro';
           <h1 class="display">E-Vuze</h1>
           <span class="status status--dev">In active development</span>
         </div>
-        <p class="lede reveal" style="margin-top:18px; max-width:62ch">Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory in real time.</p>
+        <p class="lede reveal" style="margin-top:18px; max-width:62ch">Healthcare access for Rwanda: find medicine in stock nearby, book hospital appointments, and manage pharmacy inventory.</p>
         <dl class="case-facts reveal">
           <div><dt>Role</dt><dd>Chief Product Officer &amp; Backend Developer</dd></div>
           <div><dt>Year</dt><dd>2025–2026</dd></div>
@@ -35,7 +35,7 @@ import Layout from '../../layouts/Layout.astro';
     <section class="case-section">
       <div class="container">
         <h2>The problem</h2>
-        <p>Patients in Kigali often visit three or four pharmacies on foot or by moto-taxi before finding a specific prescribed medicine in stock. There is no shared public layer showing which neighbourhood dispensary actually has it.</p>
+        <p>A patient looking for a prescribed medicine can end up going from pharmacy to pharmacy, because they cannot see in advance which one has it in stock.</p>
         <p>Hospital outpatient appointments face a parallel bottleneck: people arrive early without knowing department capacity, so queues form before any clinician has started.</p>
         <p>Smaller pharmacies still track batch expiries and stock thresholds in ledgers or disconnected spreadsheets, which makes restocking reactive: they find out something ran out when a patient is at the counter.</p>
       </div>
@@ -44,11 +44,12 @@ import Layout from '../../layouts/Layout.astro';
     <section class="case-section">
       <div class="container">
         <h2>What I built</h2>
+        <p>E-Vuze is a team project, and others wrote much of the earlier code. This is my part, mostly from December 2026, built with AI assistance that I directed.</p>
         <ol>
-          <li><strong>Availability search, not a directory.</strong> A patient searches a medicine and gets approved branches ranked by stock, distance and price, not a list of pharmacies they then have to phone. Results carry a delivery quote with fee and ETA, and location is only stored after explicit consent.</li>
-          <li><strong>Slot-based appointment booking.</strong> Doctors publish shifts; the API only accepts a booking that lands on a real 30-minute slot inside the shift, refuses exact duplicates atomically, and tells the patient which windows are free.</li>
-          <li><strong>A pharmacy workspace that matches the counter.</strong> Order queue and workbench on one route, point of sale with a printable receipt from a real sale record, and inventory that flags items below reorder level.</li>
-          <li><strong>The API underneath.</strong> NestJS services with Prisma over PostgreSQL: availability, delivery quotes, doctor availability, appointments, orders and POS sales, each covered by probes and a role-based E2E suite.</li>
+          <li><strong>The API.</strong> NestJS on PostgreSQL with one session per device, role and tenant scoping, audit logs, shared rate limits, an OpenAPI contract checked in CI, and idempotency keys on orders and bookings.</li>
+          <li><strong>The patient app.</strong> Flutter in English, French and Kinyarwanda, with push notifications, medicine and appointment reminders and an offline order queue. It is in beta with testers' builds, not on an app store.</li>
+          <li><strong>The web portals.</strong> A shared shell and role-by-role redesign, sign-up and verification, a pharmacy order workbench and a cashier screen.</li>
+          <li><strong>Operations.</strong> A staging deployment with error tracking, traces and logs, a keep-warm job, and a backup restore drill that passed.</li>
         </ol>
       </div>
     </section>
@@ -56,12 +57,14 @@ import Layout from '../../layouts/Layout.astro';
     <section class="case-section">
       <div class="container">
         <h2>The stack</h2>
+        <p>E-Vuze runs on staging and has not been released to the public.</p>
         <table class="spec">
           <tbody>
             <tr><th>Frontend</th><td>Next.js (App Router), TypeScript, Tailwind CSS 4, custom token system</td></tr>
+            <tr><th>Mobile</th><td>Flutter patient app</td></tr>
             <tr><th>Backend</th><td>NestJS, Prisma ORM, PostgreSQL, Redis</td></tr>
             <tr><th>Maps</th><td>Leaflet with a muted raster basemap; directions handed off to the native navigator</td></tr>
-            <tr><th>Testing</th><td>Playwright role suite, ts-node API probes, build + lint gates</td></tr>
+            <tr><th>Testing</th><td>Unit, database and end-to-end tests; build and lint gates in CI</td></tr>
           </tbody>
         </table>
       </div>
@@ -72,7 +75,7 @@ import Layout from '../../layouts/Layout.astro';
         <h2>What I learned</h2>
         <ul>
           <li><strong>Quote what you charge.</strong> The delivery quote drifted from the order's flat fee; aligning them mattered more than the design polish around it.</li>
-          <li><strong>Consent is a transaction, not a checkbox.</strong> Location had been written on every search as a side effect. Making storage an explicit, consent-gated call fixed the product's honesty and simplified the query path.</li>
+          <li><strong>The safest location data is the data you never store.</strong> Search needs a location to rank results, but the server does not keep it.</li>
           <li><strong>An empty state is a feature.</strong> Turning missing vitals, missing receipts and missing scans into clear messages with an action removed a whole class of "where is my data" confusion.</li>
         </ul>
       </div>
