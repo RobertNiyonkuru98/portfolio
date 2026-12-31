@@ -339,3 +339,4 @@ section[id], main { scroll-margin-top: 88px; }
   .toolband__list { display: flex; }
   .toolband { padding-bottom: 22px; }
 }
+.case-section h2.eyebrow { margin: 0; font-size: 11.5px; letter-spacing: .14em; }
