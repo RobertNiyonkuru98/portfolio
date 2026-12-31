@@ -40,7 +40,7 @@ export default function RepoExplorer({ groups }: Props) {
         <div className="repo-tools">
           <Input
             type="search"
-            className="min-h-11 max-w-sm bg-white"
+            className="min-h-11 max-w-sm border-[#8A857A] bg-white"
             aria-label="Search repositories"
             placeholder="Search by name or description"
             value={query}

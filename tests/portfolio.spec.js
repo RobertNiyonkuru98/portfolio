@@ -67,8 +67,8 @@ test('work filters filter cards and update the count', async ({ page }) => {
   const cards = page.locator('.project');
   await expect(cards).toHaveCount(4);
   await page.getByRole('button', { name: 'Mobile' }).click();
-  await expect(page.locator('.project:visible')).toHaveCount(2);
-  await expect(page.locator('[data-count]')).toHaveText('02 projects');
+  await expect(page.locator('.project:visible')).toHaveCount(3);
+  await expect(page.locator('[data-count]')).toHaveText('03 projects');
   await page.getByRole('button', { name: 'Applied ML' }).click();
   await expect(page.locator('.project:visible')).toHaveCount(1);
   await page.getByRole('button', { name: 'All' }).click();

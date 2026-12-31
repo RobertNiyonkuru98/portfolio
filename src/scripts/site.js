@@ -55,7 +55,7 @@
   function applyFilter(key) {
     var shown = 0;
     cards.forEach(function (card) {
-      var match = key === "all" || card.getAttribute("data-cat") === key;
+      var match = key === "all" || card.getAttribute("data-cat").split(" ").indexOf(key) !== -1;
       card.hidden = !match;
       if (match) {
         shown += 1;

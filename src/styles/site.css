@@ -638,3 +638,11 @@ button { font: inherit; }
   .hero__actions { gap: 8px; }
   .hero__actions .btn { padding-inline: 14px; }
 }
+
+/* Anchor jumps stop below the sticky header. */
+section[id], main { scroll-margin-top: 69px; }
+@media (max-width: 640px) {
+  section[id], main { scroll-margin-top: 112px; }
+  .spec th, .spec td { display: block; width: auto; padding-inline: 0; }
+  .spec th { border-bottom: 0; padding-bottom: 0; }
+}

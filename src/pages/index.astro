@@ -26,23 +26,23 @@ import Mteas from '../components/projects/Mteas.astro';
           </div>
         </div>
 
-        <figure class="hero__photo load" style="--d:260ms; margin:0">
+        <figure class="hero__photo" style="margin:0">
           <div class="portrait">
-            <img src="/assets/img/profile.jpg" alt="Portrait of Robert Tony Mitali Niyonkuru, software engineer in Kigali" width="854" height="1237" fetchpriority="high">
+            <img src="/assets/img/profile-640.jpg" alt="Portrait of Robert Tony Mitali Niyonkuru, software engineer in Kigali" width="640" height="927" fetchpriority="high">
           </div>
           <figcaption class="hero__caption">Robert Tony Mitali Niyonkuru · Software Engineer</figcaption>
         </figure>
       </div>
       <ul class="hero__strip load" style="--d:420ms" aria-label="Projects">
         {[
-          { name: 'E-Vuze', note: 'Healthcare platform', img: 'evuze-patient.png', href: '/work/e-vuze.html' },
-          { name: 'MediMatch', note: 'Care by insurance', img: 'medimatch-design.jpg', href: 'https://github.com/RobertNiyonkuru98/pharma_finder' },
-          { name: 'PulseTrack', note: 'Deadline risk tracker', img: 'pulsetrack-design.jpg', href: 'https://github.com/RobertNiyonkuru98/pulsetrack_14' },
-          { name: 'MTEAS', note: 'Emergency alerts', img: 'mteas-simulator.jpg', href: 'https://voice-clap-trigger-system.vercel.app' },
+          { name: 'E-Vuze', note: 'Healthcare platform', img: 'evuze.jpg', href: '/work/e-vuze.html' },
+          { name: 'MediMatch', note: 'Care by insurance', img: 'medimatch.jpg', href: 'https://github.com/RobertNiyonkuru98/pharma_finder' },
+          { name: 'PulseTrack', note: 'Deadline risk tracker', img: 'pulsetrack.jpg', href: 'https://github.com/RobertNiyonkuru98/pulsetrack_14' },
+          { name: 'MTEAS', note: 'Emergency alerts', img: 'mteas.jpg', href: 'https://voice-clap-trigger-system.vercel.app' },
         ].map((p) => (
           <li>
             <a href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
-              <img src={`/assets/img/${p.img}`} alt="" width="160" height="100">
+              <img src={`/assets/img/small/${p.img}`} alt="" width="160" height="100">
               <span><strong>{p.name}</strong><small>{p.note}</small></span>
             </a>
           </li>
@@ -55,13 +55,13 @@ import Mteas from '../components/projects/Mteas.astro';
     <section class="section" id="work">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="idx">01</span> Selected work</p>
+          <h2 class="eyebrow"><span class="idx">01</span> Selected work</h2>
           <div class="section-head__filters" role="group" aria-label="Filter projects">
             <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" type="button" data-filter="healthcare" aria-pressed="false">Healthcare</button>
             <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
             <button class="filter" type="button" data-filter="applied-ml" aria-pressed="false">Applied ML</button>
-            <span class="section-head__count" data-count>04 projects</span>
+            <span class="section-head__count" data-count role="status">04 projects</span>
           </div>
         </div>
 
@@ -96,7 +96,7 @@ import Mteas from '../components/projects/Mteas.astro';
           </div>
           <div class="cap reveal">
             <h3>Applied ML</h3>
-            <p>Speech and vision prototypes where the model serves the interface, not the other way round.</p>
+            <p>Speech prototypes where the model serves the interface, not the other way round.</p>
             <span class="mono">Python · FastAPI · PyQt6 · ASR</span>
           </div>
         </div>
