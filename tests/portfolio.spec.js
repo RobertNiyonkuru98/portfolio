@@ -152,3 +152,18 @@ test('pages have a canonical URL and a social image that exists', async ({ page 
     expect((await page.request.get(new URL(og).pathname)).status()).toBe(200);
   }
 });
+
+test('repository search and language filter narrow the list', async ({ page }) => {
+  await page.goto('/work.html#github', { waitUntil: 'networkidle' });
+  const repos = page.locator('.repo');
+  const all = await repos.count();
+  const search = page.getByRole('searchbox', { name: 'Search repositories' });
+  await search.fill('pharmacy');
+  await expect.poll(() => repos.count()).toBeLessThan(all);
+  await search.fill('zzzz-no-such-repo');
+  await expect(page.getByText('No repository matches that search.')).toBeVisible();
+  await search.fill('');
+  await page.getByRole('button', { name: 'Python', exact: true }).click();
+  await expect.poll(() => repos.count()).toBeLessThan(all);
+  for (const meta of await page.locator('.repo .mono').allInnerTexts()) expect(meta).toContain('Python');
+});

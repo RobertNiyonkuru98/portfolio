@@ -1,3 +1,23 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+
+/* shadcn colour names, pointed at the site's own tokens (site.css). */
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-primary: var(--action);
+  --color-primary-foreground: #fff;
+  --color-accent: var(--wash);
+  --color-accent-foreground: var(--ink);
+  --color-input: var(--hairline);
+  --color-border: var(--hairline);
+  --color-ring: var(--action);
+  --color-muted-foreground: var(--muted);
+}
+
+/* The part of Tailwind's reset the components rely on, limited to them. */
+@layer base {
+  [data-slot] { box-sizing: border-box; border: 0 solid var(--hairline); font-family: inherit; cursor: auto; }
+  button[data-slot] { cursor: pointer; background: transparent; }
+}

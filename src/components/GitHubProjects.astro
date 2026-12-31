@@ -1,34 +1,24 @@
 ---
 import data from '../data/github.json';
 import notes from '../data/repo-notes.json';
+import RepoExplorer from './RepoExplorer';
+
+const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // A description set on GitHub wins over the one written here.
 const repos = data.repos
   .filter((r) => !notes.hide.includes(r.name))
-  .map((r) => ({ ...r, description: r.description || (notes.descriptions as Record<string, string>)[r.name] }));
+  .map(({ pushed, ...r }) => ({
+    ...r,
+    description: r.description || (notes.descriptions as Record<string, string>)[r.name] || '',
+    updated: month.format(new Date(pushed)),
+  }));
 const groups = [
   { title: 'Pinned on GitHub', repos: data.pinned.flatMap((name) => repos.filter((r) => r.name === name)) },
   { title: 'More repositories', repos: repos.filter((r) => !data.pinned.includes(r.name)) },
 ];
-
-const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <div id="panel-github" data-panel>
   <p class="body">{repos.length} public repositories: coursework, experiments and side projects. Forks and empty or duplicate repositories are left out. Snapshot taken {data.fetched}.</p>
-  {groups.map((group) => (
-    <>
-      <h2 class="eyebrow repos__title">{group.title}</h2>
-    <ul class="repos">
-      {group.repos.map((repo) => (
-        <li>
-          <a class="repo" href={repo.url} target="_blank" rel="noopener noreferrer">
-            <strong>{repo.name}</strong>
-            {repo.description && <p>{repo.description}</p>}
-            <span class="mono">{[repo.language, repo.stars > 0 && `${repo.stars} ★`, month.format(new Date(repo.pushed))].filter(Boolean).join(' · ')}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    </>
-  ))}
+  <RepoExplorer client:visible groups={groups} />
 </div>
