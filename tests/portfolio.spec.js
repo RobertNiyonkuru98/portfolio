@@ -177,3 +177,20 @@ test('every project is linked from the first screen, desktop and phone', async (
   await page.setViewportSize({ width: 390, height: 844 });
   for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 0.9 });
 });
+
+test('contact offers emails with the subject filled in', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('.contact__reasons a');
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute('href', /^mailto:tonyquano98@gmail\.com\?subject=[^&]+&body=/);
+  }
+});
+
+test('card spotlight stays off when reduced motion is requested', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.project.has-spotlight')).toHaveCount(4);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.project.has-spotlight')).toHaveCount(0);
+});

@@ -135,6 +135,15 @@ import Mteas from '../components/projects/Mteas.astro';
         <div class="reveal">
           <a class="contact__mail" href="mailto:tonyquano98@gmail.com">tonyquano98@gmail.com</a>
         </div>
+        <ul class="contact__reasons reveal" aria-label="Start an email">
+          {[
+            { label: 'Offer an internship', subject: 'Internship opportunity' },
+            { label: 'Offer a junior role', subject: 'Junior role' },
+            { label: 'Discuss a project', subject: 'Project enquiry' },
+          ].map((r) => (
+            <li><a class="btn btn--sm" href={`mailto:tonyquano98@gmail.com?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent('Hello Robert,\n\n')}`}>{r.label}</a></li>
+          ))}
+        </ul>
         <div class="contact__actions reveal">
           <button class="btn btn--sm" type="button" data-copy="tonyquano98@gmail.com">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>

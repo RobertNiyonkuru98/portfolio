@@ -646,3 +646,22 @@ section[id], main { scroll-margin-top: 69px; }
   .spec th, .spec td { display: block; width: auto; padding-inline: 0; }
   .spec th { border-bottom: 0; padding-bottom: 0; }
 }
+
+/* Contact: start an email with the subject filled in. */
+.contact__reasons { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.contact__reasons .btn { min-height: 44px; }
+.contact__reasons + .contact__actions { margin-top: 12px; }
+
+/* Motion. */
+.project.has-spotlight { position: relative; }
+.project.has-spotlight::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease);
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(31,93,76,.09), transparent 70%); }
+.project.has-spotlight:hover::after { opacity: 1; }
+.btn:active, .hero__strip a:active, .repo:active { transform: scale(.98); }
+.hero__strip a, .repo { transition: border-color .2s var(--ease), transform .2s var(--ease); }
+@media (hover: hover) { .hero__strip a:hover, .repo:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero__strip a, .repo, .btn { transition: none; }
+  .hero__strip a:hover, .repo:hover, .btn:hover, .btn:active { transform: none; }
+}
