@@ -1,5 +1,6 @@
 ---
 import ProjectPage from '../../layouts/ProjectPage.astro';
+import Flow from '../../components/Flow.astro';
 ---
 <ProjectPage
   slug="medimatch"
@@ -20,50 +21,31 @@ import ProjectPage from '../../layouts/ProjectPage.astro';
     { src: '/assets/img/medimatch-design.jpg', width: 1200, height: 872, alt: 'MediMatch designs: home, insurance selection and search screens', caption: 'Designs for the home, insurance and search screens. These are designs, not captures of the app.' },
   ]}
   toc={[
-    { id: 'problem', title: 'The goal' },
-    { id: 'built', title: 'What I built' },
-    { id: 'decisions', title: 'Decisions in my part' },
-    { id: 'stack', title: 'The stack' },
+    { id: 'how', title: 'How it works' },
+    { id: 'built', title: 'My part' },
     { id: 'limits', title: 'Where it stands' },
   ]}
 >
-  <section class="case-card reveal" id="problem">
-    <h2>The goal</h2>
-    <p>A facility that does not accept your insurance can mean paying in full or going elsewhere. MediMatch aims to show which pharmacies, clinics and hospitals take your plan before you travel.</p>
+  <section class="case-card reveal" id="how">
+    <h2>How it works</h2>
+    <Flow label="MediMatch: screens talk to Cubits, which read a sample facility list and save the insurance choice to Firestore" cols={[[{ title: 'Screens', sub: 'Flutter · search and insurance' }], [{ title: 'Cubits', sub: 'filtering and insurance choice' }], [{ title: 'Facility list', sub: 'sample data in the code' }, { title: 'Firestore', sub: 'saves your insurance' }]]} note="Guests can choose insurance without signing in." />
+    <ul class="chip-row chip-row--list"><li class="chip">Flutter</li><li class="chip">Dart</li><li class="chip">flutter_bloc</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li><li class="chip">geolocator</li></ul>
   </section>
   <section class="case-card reveal" id="built">
-    <h2>What I built</h2>
-    <p>MediMatch is a team project. These parts are mine:</p>
-    <ul>
-      <li><strong>The start of the app.</strong> Project scaffold, contributing guide, and the first facilities screen with its Cubit, data model and test.</li>
-      <li><strong>Insurance selection.</strong> Most of the screen, its state and the Cubit behind it.</li>
-      <li><strong>Sign-in screens.</strong> Restyling and part of the login, sign-up and onboarding screens.</li>
-      <li><strong>Start-up failures.</strong> An error screen for when Firebase cannot start.</li>
+    <h2>My part</h2>
+    <ul class="points">
+      <li><strong>App setup</strong><span>Project scaffold, contributing guide, first facilities screen and test.</span></li>
+      <li><strong>Insurance selection</strong><span>Most of the screen, its state and Cubit.</span></li>
+      <li><strong>Sign-in screens</strong><span>Restyling and part of login, sign-up and onboarding.</span></li>
+      <li><strong>Start-up errors</strong><span>A clear screen if Firebase cannot start.</span></li>
     </ul>
-    <p>Teammates built the current SOS, profile, location, home and most of the search, filtering and authentication logic.</p>
-  </section>
-  <section class="case-card reveal" id="decisions">
-    <h2>Decisions in my part</h2>
-    <ul>
-      <li><strong>Filtering lives in a Cubit,</strong> not in the widgets, so screens only draw the result.</li>
-      <li><strong>The insurance choice works without an account.</strong> Signed-in users have it saved to their profile; guests can still continue.</li>
-      <li><strong>A failed start says so.</strong> If Firebase cannot start, the app shows an error screen and not an endless spinner.</li>
-    </ul>
-  </section>
-  <section class="case-card reveal" id="stack">
-    <h2>The stack</h2>
-    <table class="spec"><tbody>
-      <tr><th>App</th><td>Flutter, Dart, flutter_bloc</td></tr>
-      <tr><th>Services</th><td>Firebase Authentication and Cloud Firestore</td></tr>
-      <tr><th>Location</th><td>geolocator, geocoding</td></tr>
-    </tbody></table>
+    <p>Teammates built the current SOS, profile, location, home and most search and authentication logic.</p>
   </section>
   <section class="case-card reveal" id="limits">
     <h2>Where it stands</h2>
-    <ul>
-      <li><strong>Sample data.</strong> The facility list, distances, ratings and stock flags are written into the code.</li>
-      <li><strong>No verification.</strong> There is no real facility data or process to check it.</li>
-      <li><strong>Not released.</strong> Running it needs your own Firebase project.</li>
+    <ul class="points">
+      <li><strong>Sample data</strong><span>Facilities, distances, ratings and stock are typed into the code.</span></li>
+      <li><strong>Not released</strong><span>No verification process; needs your own Firebase project.</span></li>
     </ul>
   </section>
 </ProjectPage>

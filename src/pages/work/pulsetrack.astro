@@ -1,5 +1,6 @@
 ---
 import ProjectPage from '../../layouts/ProjectPage.astro';
+import Flow from '../../components/Flow.astro';
 ---
 <ProjectPage
   slug="pulsetrack"
@@ -20,49 +21,32 @@ import ProjectPage from '../../layouts/ProjectPage.astro';
     { src: '/assets/img/pulsetrack-design.jpg', width: 1200, height: 872, alt: 'PulseTrack Figma designs: dashboard, task list and task details', caption: 'Figma designs for the dashboard, task list and task details.' },
   ]}
   toc={[
-    { id: 'problem', title: 'The problem' },
-    { id: 'built', title: 'What I built' },
-    { id: 'decisions', title: 'Decisions that shaped it' },
-    { id: 'stack', title: 'The stack' },
+    { id: 'how', title: 'How it works' },
+    { id: 'built', title: 'My part' },
     { id: 'limits', title: 'Where it stands' },
   ]}
 >
-  <section class="case-card reveal" id="problem">
-    <h2>The problem</h2>
-    <p>To-do apps let you write down a task, give it a due date, and then do nothing until you miss the deadline. By then it is too late to act.</p>
+  <section class="case-card reveal" id="how">
+    <h2>How it works</h2>
+    <Flow label="PulseTrack: deadline, priority and state go into the SLA rules, which give each task one of four statuses" cols={[[{ title: 'Deadline', sub: '' }, { title: 'Priority', sub: '' }, { title: 'State', sub: '' }], [{ title: 'SLA rules', sub: 'one pure function, first match wins' }], [{ title: 'On Track', sub: '' }, { title: 'At Risk', sub: '' }, { title: 'Overdue', sub: '' }, { title: 'Completed', sub: '' }]]} note="The same rules write a sentence saying why." />
+    <ul class="chip-row chip-row--list"><li class="chip">Flutter</li><li class="chip">Dart</li><li class="chip">Provider</li><li class="chip">SQLite</li><li class="chip">SharedPreferences</li></ul>
   </section>
   <section class="case-card reveal" id="built">
-    <h2>What I built</h2>
-    <ul>
-      <li><strong>The data layer.</strong> SQLite storage, models, repositories and demo data.</li>
-      <li><strong>The SLA rules and app state.</strong> The logic that decides each task’s status, and the one route screens use to reach data.</li>
-      <li><strong>Three screens.</strong> Dashboard, Insights and SLA settings, with the donut chart, health ring and bottom navigation.</li>
-      <li><strong>Tests and fixes.</strong> Most of the tests, plus compile and layout fixes to teammates’ screens.</li>
+    <h2>My part</h2>
+    <ul class="points">
+      <li><strong>Data layer</strong><span>SQLite, models, repositories and demo data.</span></li>
+      <li><strong>Rules and state</strong><span>The SLA rules and the one route screens use to reach data.</span></li>
+      <li><strong>Screens</strong><span>Dashboard, Insights and SLA settings, with their charts.</span></li>
+      <li><strong>Tests and fixes</strong><span>Most tests, plus fixes to teammates’ screens.</span></li>
     </ul>
     <p>Teammates built almost all of the sign-in, task, team, profile and activity screens.</p>
   </section>
-  <section class="case-card reveal" id="decisions">
-    <h2>Decisions that shaped it</h2>
-    <ul>
-      <li><strong>Status rules are a pure function.</strong> Time and settings are passed in, so every case can be tested.</li>
-      <li><strong>The app explains itself.</strong> The same rules produce a sentence saying why a task got its status.</li>
-      <li><strong>Data stays in SQLite.</strong> SharedPreferences keeps only the ID of who is signed in.</li>
-      <li><strong>One way to the data.</strong> Screens read and write through a single Provider state object.</li>
-    </ul>
-  </section>
-  <section class="case-card reveal" id="stack">
-    <h2>The stack</h2>
-    <table class="spec"><tbody>
-      <tr><th>App</th><td>Flutter, Dart, Provider</td></tr>
-      <tr><th>Storage</th><td>SQLite (sqflite), SharedPreferences</td></tr>
-    </tbody></table>
-  </section>
   <section class="case-card reveal" id="limits">
     <h2>Where it stands</h2>
-    <ul>
-      <li><strong>Sign-in is a placeholder.</strong> The password is only checked for length.</li>
-      <li><strong>One device.</strong> Data is local, so a team cannot sync.</li>
-      <li><strong>Not released.</strong> It runs on seeded demo data.</li>
+    <ul class="points">
+      <li><strong>Placeholder sign-in</strong><span>The password is only checked for length.</span></li>
+      <li><strong>One device</strong><span>Data is local, so a team cannot sync.</span></li>
+      <li><strong>Not released</strong><span>Coursework on seeded demo data.</span></li>
     </ul>
   </section>
 </ProjectPage>

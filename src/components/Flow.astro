@@ -1,0 +1,17 @@
+---
+// How a project works, left to right: columns of boxes joined by a moving signal.
+const { cols, label, note } = Astro.props;
+---
+<div class="flow">
+  <ol class="flow__scene" aria-label={label}>
+    {cols.map((col, i) => (
+      <li class="flow__col">
+        {i > 0 && <span class="flow__link" aria-hidden="true"></span>}
+        <div class="flow__nodes">
+          {col.map((n) => <div class="flow__node"><strong>{n.title}</strong>{n.sub && <span>{n.sub}</span>}</div>)}
+        </div>
+      </li>
+    ))}
+  </ol>
+  {note && <p class="flow__note">{note}</p>}
+</div>

@@ -229,3 +229,12 @@ test('each project page links on to the next, and the phone dock reaches every s
     await expect(page.locator('.nav-links a', { hasText: name })).toBeInViewport({ ratio: 1 });
   }
 });
+
+test('each project page draws how it works, within the width of a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const slug of ['e-vuze', 'medimatch', 'pulsetrack', 'mteas']) {
+    await page.goto(`/work/${slug}.html`);
+    await expect(page.locator('.flow__node').first()).toBeAttached();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
