@@ -509,3 +509,4 @@ section[id], main { scroll-margin-top: 88px; }
 /* The RN mark. */
 .site-header .brand { background: none; border-radius: 12px; }
 .brand img { width: 44px; height: 44px; }
+.site-header .brand { box-shadow: 0 0 0 1px var(--outline); }
