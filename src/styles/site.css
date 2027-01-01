@@ -505,3 +505,8 @@ section[id], main { scroll-margin-top: 88px; }
 .steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--action); }
 .steps span { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 11px; color: var(--action); }
 @media (max-width: 960px) { .case-card .steps { grid-template-columns: 1fr; gap: 0; } .case-card .steps li { border-top: 0; border-left: 2px solid var(--outline); padding: 0 0 18px 18px; } .steps li::before { top: 4px; left: -6px; } }
+
+/* The RN mark. */
+.site-header .brand { background: none; border-radius: 12px; }
+.brand img { width: 44px; height: 44px; }
+.site-header .brand { box-shadow: 0 0 0 1px var(--outline); }

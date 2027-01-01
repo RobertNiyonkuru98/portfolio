@@ -238,3 +238,11 @@ test('each project page draws how it works, within the width of a phone', async 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
 });
+
+test('the RN mark shows in the header and every icon file loads', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.brand img')).toBeVisible();
+  for (const file of ['/favicon.svg', '/favicon.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/site.webmanifest']) {
+    expect((await page.request.get(file)).status()).toBe(200);
+  }
+});
